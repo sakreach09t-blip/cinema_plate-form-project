@@ -1,0 +1,266 @@
+# CINEMA BOOKING PLATFORM
+# DATABASE INVENTORY & BACKUP RECORD
+
+Date: 2026-12-11
+Database: Supabase PostgreSQL
+Project: Cinema Booking Platform MVP
+Purpose: Database structure documentation and recovery preparation
+
+---
+
+## 1. DATABASE TABLES
+
+Total public tables: 9
+
+All tables are owned by `postgres`.
+All 9 tables have Row Level Security enabled.
+Force Row Level Security: Disabled on all 9 tables.
+
+Tables:
+1. profiles
+2. movies
+3. cinema_halls
+4. seats
+5. showtimes
+6. seat_reservations
+7. bookings
+8. booking_seats
+9. payments
+
+All 9 table CSV exports have been downloaded separately into `database-csv/`.
+
+## 2. DATABASE CONSTRAINTS
+
+Primary keys, foreign keys, unique constraints, check constraints, and exclusion constraints were inspected.
+
+Important protections:
+- Booking references must be unique.
+- Ticket tokens must be unique.
+- A seat cannot be assigned to multiple active bookings for the same showtime.
+- A seat cannot have conflicting active reservations.
+- Seat numbers must be positive.
+- Prices and booking amounts cannot be negative.
+- Movie duration must be positive.
+- Showtimes must end after they start.
+- Scheduled showtimes cannot overlap in the same hall.
+- Historical booking relationships use ON DELETE RESTRICT in most business tables.
+
+## 3. DATABASE INDEXES
+
+Important indexes include:
+- unique_booked_seat_per_showtime
+- unique_protected_seat_per_showtime
+- idx_reservations_expiry
+- idx_bookings_customer
+- idx_bookings_showtime
+- idx_bookings_status
+- idx_payments_booking
+- idx_payments_status
+- idx_showtimes_status_start
+- no_overlapping_scheduled_showtimes
+
+All public indexes were inspected.
+
+## 4. DATABASE FUNCTIONS
+
+Total public functions: 12
+
+1. approve_booking_payment
+2. check_in_ticket
+3. create_seat_reservation
+4. create_seat_reservations
+5. get_reservation_expiry
+6. get_showtime_seat_availability
+7. handle_new_user
+8. is_admin
+9. protect_booked_showtime
+10. protect_profile_fields
+11. reject_booking_payment
+12. submit_booking_payment
+
+All function definitions use an empty search_path setting.
+
+Nine functions use SECURITY DEFINER.
+
+IMPORTANT:
+The existing payment approval and rejection functions belong to the older payment workflow. Preserve their definitions until application dependencies have been fully reviewed.
+
+## 5. DATABASE TRIGGERS
+
+Public schema triggers:
+
+- profiles.protect_profile_fields_trigger
+  Event: BEFORE UPDATE
+  Function: protect_profile_fields()
+
+- showtimes.protect_booked_showtime_trigger
+  Event: BEFORE UPDATE
+  Function: protect_booked_showtime()
+
+Authentication trigger:
+
+- auth.users.on_auth_user_created
+  Event: AFTER INSERT
+  Function: handle_new_user()
+
+Purpose: Automatically creates a customer profile after signup.
+
+## 6. ROW LEVEL SECURITY
+
+Total public RLS policies: 19
+
+All 9 public tables have RLS enabled.
+
+Access model:
+
+PUBLIC:
+- View available movies.
+- View active cinema halls.
+- View active seats.
+- View scheduled showtimes.
+
+CUSTOMERS:
+- View their own profile.
+- Update their own customer profile.
+- View their own bookings.
+- View their own booking seats.
+- View their own reservations.
+- View their own payments.
+
+ADMINS:
+- Manage all 9 public tables through admin policies.
+
+Customer booking, payment, reservation, and booking-seat policies are SELECT-only.
+
+## 7. DATABASE EXTENSIONS
+
+Six installed extensions:
+
+- btree_gist — 1.7
+- pg_stat_statements — 1.11
+- pgcrypto — 1.3
+- plpgsql — 1.0
+- supabase_vault — 0.3.2
+- uuid-ossp — 1.1
+
+Important: btree_gist supports the showtime overlap protection index.
+
+## 8. DATABASE VIEWS AND SEQUENCES
+
+Regular public views: None found.
+
+Public sequences: None found.
+
+## 9. STORAGE BUCKETS
+
+Three buckets:
+
+movie-posters
+- Public: Yes
+- Maximum file size: 5 MB
+- Allowed: JPEG, PNG, WebP
+- Files inventoried: 8
+
+payment-proofs
+- Public: No
+- Maximum file size: 5 MB
+- Allowed: JPEG, PNG, WebP
+- Files inventoried: 2
+
+payment-qr
+- Public: Yes
+- Maximum file size: 5 MB
+- Allowed: JPEG, PNG, WebP
+- Files inventoried: 1
+
+Total Storage files: 11
+Approximate total size: 2.89 MB
+
+## 10. STORAGE SECURITY POLICIES
+
+Total inspected policies: 9
+
+Admins:
+- Upload, update, and delete movie posters.
+- Upload, update, and delete payment QR images.
+- View payment proofs.
+
+Customers:
+- Upload their own payment proofs.
+- View their own payment proofs.
+
+Payment proofs are private and restricted by customer folder ownership.
+
+## 11. BACKUP FILES
+
+Expected folder structure:
+
+Cinema-Platform-Backup/
+├── database-csv/
+│   ├── profiles.csv
+│   ├── movies.csv
+│   ├── cinema_halls.csv
+│   ├── seats.csv
+│   ├── showtimes.csv
+│   ├── seat_reservations.csv
+│   ├── bookings.csv
+│   ├── booking_seats.csv
+│   └── payments.csv
+│
+└── database-inventory/
+    └── database-inventory.txt
+
+## 12. IMPORTANT BUSINESS RULES
+
+Payment:
+- ABA Bank only.
+- Static ABA merchant QR.
+- Customers submit transaction reference and payment proof.
+- Booking is confirmed immediately after successful payment-evidence submission.
+- Digital ticket is issued immediately.
+- Payment status remains submitted until manually reviewed.
+- No automatic ABA verification or PayWay integration.
+
+Cancellation:
+- Customers can cancel confirmed bookings before successful check-in.
+- Successful check-in prevents cancellation.
+- Cancellation releases booked seats and converted reservations.
+- Cancellation creates a refund request for admin review.
+- Historical records must be preserved.
+
+Refund:
+- Admin checks the original ABA payment.
+- Admin manually sends an approved refund through ABA.
+- Refund status is tracked separately from booking and payment status.
+
+Ticket:
+- Each confirmed booking has a unique ticket token.
+- Staff scans the QR code.
+- Cancelled or previously checked-in tickets cannot be checked in again.
+
+## 13. BACKUP STATUS
+
+COMPLETED:
+- Nine table CSV exports downloaded.
+- Table columns inspected.
+- Constraints inspected.
+- Indexes inspected.
+- Functions inventoried.
+- Public triggers inspected.
+- RLS policies inspected.
+- Extensions inspected.
+- Storage buckets and policies inspected.
+- Storage file counts and sizes inventoried.
+- Table ownership and RLS settings inspected.
+
+NOT YET COMPLETED:
+- Full PostgreSQL database dump.
+- Actual Storage file downloads.
+- Auth user backup/export.
+- Complete tested restoration procedure.
+- Verification that all exported files can be restored successfully.
+
+IMPORTANT WARNING:
+This inventory and the CSV files are not a complete restorable database backup. Do not delete the original Supabase project or its data until a complete backup and restoration test have succeeded.
+
+END OF DATABASE INVENTORY
