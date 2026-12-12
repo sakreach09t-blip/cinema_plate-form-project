@@ -25,6 +25,10 @@ dist-ssr
 
 .env
 .env.*
+<<<<<<< HEAD
 !.env.example
 
 database-cvs/
+=======
+!.env.example
+>>>>>>> 522a29558740ef796b9981ce277905c00e81f9fb
