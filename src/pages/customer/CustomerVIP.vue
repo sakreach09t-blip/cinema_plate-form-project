@@ -991,8 +991,13 @@ onUnmounted(() => {
             :disabled="purchaseUnavailable || submissionUncertain" @click="submitVIPPayment">
             <span v-if="isSubmitting" class="material-symbols-rounded spin">progress_activity</span>
             <span v-else class="material-symbols-rounded">verified</span>
-            {{ isSubmitting ? 'Submitting...' : submissionUncertain ? 'Check membership before retrying' : 'Submit VIP'
-            Payment' }}
+            {{
+              isSubmitting
+                ? 'Submitting...'
+                : submissionUncertain
+                  ? 'Check membership before retrying'
+                  : 'Submit VIP Payment'
+            }}
           </button>
 
           <p class="manual-renewal-note">
