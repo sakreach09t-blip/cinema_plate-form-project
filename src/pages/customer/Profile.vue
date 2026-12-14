@@ -80,10 +80,24 @@ const details = computed(() => [
 </template>
 
 <style scoped>
-.profile-page { display: grid; gap: 20px; max-width: 760px; margin: 0 auto; }
-.profile-page .page-header { margin-bottom: 4px; }
+.profile-page {
+  display: grid;
+  gap: 20px;
+  max-width: 760px;
+  margin: 0 auto;
+}
 
-.identity { display: flex; align-items: center; gap: 18px; padding: 24px; flex-wrap: wrap; }
+.profile-page .page-header {
+  margin-bottom: 4px;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 24px;
+  flex-wrap: wrap;
+}
 
 .avatar {
   display: grid;
@@ -98,13 +112,31 @@ const details = computed(() => [
   border-radius: 50%;
 }
 
-.identity-text { flex: 1; min-width: 0; }
-.identity-text h2 { overflow-wrap: anywhere; }
-.identity-text p { color: var(--text-2); overflow-wrap: anywhere; }
+.identity-text {
+  flex: 1;
+  min-width: 0;
+}
 
-.details { padding: 24px; }
-.details h3 { margin-bottom: 8px; }
-dl { margin: 0; }
+.identity-text h2 {
+  overflow-wrap: anywhere;
+}
+
+.identity-text p {
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.details {
+  padding: 24px;
+}
+
+.details h3 {
+  margin-bottom: 8px;
+}
+
+dl {
+  margin: 0;
+}
 
 .row {
   display: flex;
@@ -114,16 +146,45 @@ dl { margin: 0; }
   padding: 14px 0;
   border-bottom: 1px solid var(--border);
 }
-.row:last-child { border-bottom: 0; padding-bottom: 0; }
 
-dt { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; color: var(--text-2); }
-dt .material-symbols-rounded { color: var(--azure); }
-dd { margin: 0; font-weight: 500; text-align: right; overflow-wrap: anywhere; }
+.row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
 
-.shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--text-2);
+}
 
-.shortcut { display: flex; align-items: center; gap: 14px; padding: 18px; }
-.shortcut > .material-symbols-rounded:first-child {
+dt .material-symbols-rounded {
+  color: var(--azure);
+}
+
+dd {
+  margin: 0;
+  font-weight: 500;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.shortcut {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+}
+
+.shortcut>.material-symbols-rounded:first-child {
   display: grid;
   place-items: center;
   width: 46px;
@@ -132,15 +193,45 @@ dd { margin: 0; font-weight: 500; text-align: right; overflow-wrap: anywhere; }
   background: var(--azure-soft);
   border-radius: 14px;
 }
-.shortcut div { flex: 1; min-width: 0; }
-.shortcut p { font-size: 0.82rem; color: var(--text-2); }
-.arrow { color: var(--text-3); transition: transform var(--t-base) var(--ease), color var(--t-base); }
-.shortcut:hover .arrow { color: var(--azure); transform: translateX(4px); }
+
+.shortcut div {
+  flex: 1;
+  min-width: 0;
+}
+
+.shortcut p {
+  font-size: 0.82rem;
+  color: var(--text-2);
+}
+
+.arrow {
+  color: var(--text-3);
+  transition: transform var(--t-base) var(--ease), color var(--t-base);
+}
+
+.shortcut:hover .arrow {
+  color: var(--azure);
+  transform: translateX(4px);
+}
 
 @media (max-width: 600px) {
-  .shortcuts { grid-template-columns: 1fr; }
-  .identity, .details { padding: 18px 16px; }
-  .row { flex-direction: column; align-items: flex-start; gap: 4px; }
-  dd { text-align: left; }
+  .shortcuts {
+    grid-template-columns: 1fr;
+  }
+
+  .identity,
+  .details {
+    padding: 18px 16px;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  dd {
+    text-align: left;
+  }
 }
 </style>

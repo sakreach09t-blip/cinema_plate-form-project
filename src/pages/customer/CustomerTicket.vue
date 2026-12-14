@@ -1,4 +1,3 @@
-
 <template>
   <main class="ticket-page">
     <header class="page-header no-print">
@@ -27,11 +26,7 @@
 
     <section v-else-if="booking" class="ticket-card reveal">
       <div class="ticket-banner">
-        <img
-          v-if="movie?.poster_url"
-          :src="movie.poster_url"
-          :alt="movie.title"
-        />
+        <img v-if="movie?.poster_url" :src="movie.poster_url" :alt="movie.title" />
         <div class="banner-overlay"></div>
         <div class="banner-content">
           <span class="confirmed-label">
@@ -99,21 +94,14 @@
               Payment status
             </span>
 
-            <strong
-              class="payment-status"
-              :class="paymentStatusClass"
-            >
+            <strong class="payment-status" :class="paymentStatusClass">
               {{ paymentStatusLabel }}
             </strong>
           </div>
         </div>
 
         <!-- Payment rejection notice -->
-        <div
-          v-if="paymentStatus === 'rejected'"
-          class="payment-notice payment-notice--rejected"
-          role="alert"
-        >
+        <div v-if="paymentStatus === 'rejected'" class="payment-notice payment-notice--rejected" role="alert">
           <span class="material-symbols-rounded">error</span>
           <div>
             <strong>Payment evidence rejected</strong>
@@ -125,11 +113,7 @@
         </div>
 
         <!-- Payment awaiting verification notice -->
-        <div
-          v-else-if="paymentStatus === 'submitted'"
-          class="payment-notice payment-notice--submitted"
-          role="status"
-        >
+        <div v-else-if="paymentStatus === 'submitted'" class="payment-notice payment-notice--submitted" role="status">
           <span class="material-symbols-rounded">schedule</span>
           <div>
             <strong>Payment verification pending</strong>
@@ -157,11 +141,7 @@
           <img :src="qrCode" alt="Booking entry QR code" />
         </div>
 
-        <div
-          v-else-if="paymentStatus === 'submitted'"
-          class="payment-notice payment-notice--submitted"
-          role="status"
-        >
+        <div v-else-if="paymentStatus === 'submitted'" class="payment-notice payment-notice--submitted" role="status">
           <span class="material-symbols-rounded">schedule</span>
           <div>
             <strong>QR code not available yet</strong>
@@ -169,11 +149,7 @@
           </div>
         </div>
 
-        <div
-          v-else-if="paymentStatus === 'rejected'"
-          class="payment-notice payment-notice--rejected"
-          role="alert"
-        >
+        <div v-else-if="paymentStatus === 'rejected'" class="payment-notice payment-notice--rejected" role="alert">
           <span class="material-symbols-rounded">block</span>
           <div>
             <strong>QR code unavailable</strong>
@@ -197,13 +173,8 @@
 
       <div class="ticket-bottom no-print">
         <span>Thank you for booking with us!</span>
-        <button
-          v-if="booking.status === 'confirmed' && !booking.checked_in_at"
-          type="button"
-          class="btn-danger-outline"
-          :disabled="cancellingBooking"
-          @click="openCancelModal"
-        >
+        <button v-if="booking.status === 'confirmed' && !booking.checked_in_at" type="button" class="btn-danger-outline"
+          :disabled="cancellingBooking" @click="openCancelModal">
           <span class="material-symbols-rounded icon-sm">cancel</span>
           Cancel Booking
         </button>
@@ -215,17 +186,8 @@
     </section>
 
     <Transition name="modal">
-      <div
-        v-if="showCancelModal"
-        class="modal-overlay"
-        @click.self="closeCancelModal"
-      >
-        <section
-          class="cancel-modal"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="cancel-title"
-        >
+      <div v-if="showCancelModal" class="modal-overlay" @click.self="closeCancelModal">
+        <section class="cancel-modal" role="dialog" aria-modal="true" aria-labelledby="cancel-title">
           <div class="modal-icon">
             <span class="material-symbols-rounded">event_busy</span>
           </div>
@@ -248,14 +210,8 @@
             <span class="optional-label">(Optional)</span>
           </label>
 
-          <textarea
-            id="cancel-reason"
-            v-model="cancellationReason"
-            rows="3"
-            maxlength="500"
-            placeholder="Tell us why you are cancelling..."
-            :disabled="cancellingBooking"
-          ></textarea>
+          <textarea id="cancel-reason" v-model="cancellationReason" rows="3" maxlength="500"
+            placeholder="Tell us why you are cancelling..." :disabled="cancellingBooking"></textarea>
 
           <p v-if="cancellationError" class="cancel-error" role="alert">
             {{ cancellationError }}
@@ -269,25 +225,12 @@
           </p>
 
           <div class="modal-actions">
-            <button
-              type="button"
-              class="btn-glass"
-              :disabled="cancellingBooking"
-              @click="closeCancelModal"
-            >
+            <button type="button" class="btn-glass" :disabled="cancellingBooking" @click="closeCancelModal">
               Keep Booking
             </button>
 
-            <button
-              type="button"
-              class="btn-danger"
-              :disabled="cancellingBooking"
-              @click="confirmCancellation"
-            >
-              <span
-                v-if="cancellingBooking"
-                class="material-symbols-rounded spinning"
-              >
+            <button type="button" class="btn-danger" :disabled="cancellingBooking" @click="confirmCancellation">
+              <span v-if="cancellingBooking" class="material-symbols-rounded spinning">
                 progress_activity
               </span>
               {{ cancellingBooking ? 'Cancelling...' : 'Confirm Cancellation' }}
@@ -619,11 +562,9 @@ onMounted(loadTicket)
 .banner-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(21, 24, 39, 0.1) 0%,
-    rgba(21, 24, 39, 0.85) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(21, 24, 39, 0.1) 0%,
+      rgba(21, 24, 39, 0.85) 100%);
 }
 
 .banner-content {
@@ -750,7 +691,7 @@ onMounted(loadTicket)
   border-radius: var(--radius-md);
 }
 
-.payment-notice > .material-symbols-rounded {
+.payment-notice>.material-symbols-rounded {
   flex-shrink: 0;
   font-size: 22px;
 }
@@ -881,9 +822,14 @@ onMounted(loadTicket)
   color: white;
 }
 
-.btn-danger-outline:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-danger-outline:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 
-.spinning { animation: spin 0.9s linear infinite; }
+.spinning {
+  animation: spin 0.9s linear infinite;
+}
 
 .modal-overlay {
   position: fixed;
@@ -918,9 +864,14 @@ onMounted(loadTicket)
   border-radius: 50%;
 }
 
-.modal-icon .material-symbols-rounded { font-size: 26px; }
+.modal-icon .material-symbols-rounded {
+  font-size: 26px;
+}
 
-.cancel-modal h2 { margin: 0 0 10px; font-size: 1.3rem; }
+.cancel-modal h2 {
+  margin: 0 0 10px;
+  font-size: 1.3rem;
+}
 
 .modal-description {
   margin: 0 0 18px;
@@ -986,7 +937,9 @@ onMounted(loadTicket)
   line-height: 1.5;
 }
 
-.modal-warning .material-symbols-rounded { flex-shrink: 0; }
+.modal-warning .material-symbols-rounded {
+  flex-shrink: 0;
+}
 
 .modal-actions {
   display: flex;
@@ -1011,13 +964,34 @@ onMounted(loadTicket)
   cursor: pointer;
 }
 
-.btn-danger:hover:not(:disabled) { filter: brightness(0.92); }
-.btn-danger:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-danger:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
 
-.modal-enter-active, .modal-leave-active { transition: opacity 0.2s ease; }
-.modal-enter-active .cancel-modal, .modal-leave-active .cancel-modal { transition: transform 0.2s ease; }
-.modal-enter-from, .modal-leave-to { opacity: 0; }
-.modal-enter-from .cancel-modal, .modal-leave-to .cancel-modal { transform: translateY(12px); }
+.btn-danger:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.modal-enter-active,
+.modal-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.modal-enter-active .cancel-modal,
+.modal-leave-active .cancel-modal {
+  transition: transform 0.2s ease;
+}
+
+.modal-enter-from,
+.modal-leave-to {
+  opacity: 0;
+}
+
+.modal-enter-from .cancel-modal,
+.modal-leave-to .cancel-modal {
+  transform: translateY(12px);
+}
 
 @media (max-width: 520px) {
   .ticket-details {
@@ -1056,8 +1030,13 @@ onMounted(loadTicket)
     width: 100%;
   }
 
-  .modal-actions { flex-direction: column-reverse; }
-  .modal-actions button { width: 100%; }
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .modal-actions button {
+    width: 100%;
+  }
 }
 
 @media print {

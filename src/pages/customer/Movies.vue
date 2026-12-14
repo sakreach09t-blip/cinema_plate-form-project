@@ -136,26 +136,14 @@ onMounted(fetchMovies)
     <div class="toolbar">
       <div class="search">
         <span class="material-symbols-rounded">search</span>
-        <input
-          type="search"
-          :value="query"
-          placeholder="Search by title or description"
-          aria-label="Search movies"
-          @input="updateQuery($event.target.value)"
-        />
+        <input type="search" :value="query" placeholder="Search by title or description" aria-label="Search movies"
+          @input="updateQuery($event.target.value)" />
       </div>
 
       <div class="tabs" role="tablist" aria-label="Filter by status">
-        <button
-          v-for="tab in statusTabs"
-          :key="tab.value"
-          type="button"
-          role="tab"
-          class="tab"
-          :class="{ active: statusFilter === tab.value }"
-          :aria-selected="statusFilter === tab.value"
-          @click="statusFilter = tab.value"
-        >
+        <button v-for="tab in statusTabs" :key="tab.value" type="button" role="tab" class="tab"
+          :class="{ active: statusFilter === tab.value }" :aria-selected="statusFilter === tab.value"
+          @click="statusFilter = tab.value">
           {{ tab.label }}
           <span class="tab-count">{{ counts[tab.value] }}</span>
         </button>
@@ -188,51 +176,31 @@ onMounted(fetchMovies)
         Showing {{ filteredMovies.length }} {{ filteredMovies.length === 1 ? 'movie' : 'movies' }}
       </p>
 
-      <section
-        v-if="nowShowingMovies.length"
-        class="movie-section"
-        aria-labelledby="now-showing-title"
-      >
+      <section v-if="nowShowingMovies.length" class="movie-section" aria-labelledby="now-showing-title">
         <div class="section-heading">
           <h2 id="now-showing-title">Now Showing</h2>
-          <span class="count">{{ nowShowingMovies.length }} {{ nowShowingMovies.length === 1 ? 'movie' : 'movies' }}</span>
+          <span class="count">{{ nowShowingMovies.length }} {{ nowShowingMovies.length === 1 ? 'movie' : 'movies'
+            }}</span>
         </div>
 
         <TransitionGroup name="cards" tag="div" class="movie-grid">
-          <MovieCard
-            v-for="(movie, i) in nowShowingMovies"
-            :key="movie.id"
-            :movie="movie"
-            :index="i"
-            :show-favorite="true"
-            :favorite="favorites.includes(movie.id)"
-            @select="selectedMovie = $event"
-            @toggle-favorite="toggleFavorite"
-          />
+          <MovieCard v-for="(movie, i) in nowShowingMovies" :key="movie.id" :movie="movie" :index="i"
+            :show-favorite="true" :favorite="favorites.includes(movie.id)" @select="selectedMovie = $event"
+            @toggle-favorite="toggleFavorite" />
         </TransitionGroup>
       </section>
 
-      <section
-        v-if="comingSoonMovies.length"
-        class="movie-section"
-        aria-labelledby="coming-soon-title"
-      >
+      <section v-if="comingSoonMovies.length" class="movie-section" aria-labelledby="coming-soon-title">
         <div class="section-heading">
           <h2 id="coming-soon-title">Coming Soon</h2>
-          <span class="count">{{ comingSoonMovies.length }} {{ comingSoonMovies.length === 1 ? 'movie' : 'movies' }}</span>
+          <span class="count">{{ comingSoonMovies.length }} {{ comingSoonMovies.length === 1 ? 'movie' : 'movies'
+            }}</span>
         </div>
 
         <TransitionGroup name="cards" tag="div" class="movie-grid">
-          <MovieCard
-            v-for="(movie, i) in comingSoonMovies"
-            :key="movie.id"
-            :movie="movie"
-            :index="i"
-            :show-favorite="false"
-            :favorite="favorites.includes(movie.id)"
-            @select="selectedMovie = $event"
-            @toggle-favorite="toggleFavorite"
-          />
+          <MovieCard v-for="(movie, i) in comingSoonMovies" :key="movie.id" :movie="movie" :index="i"
+            :show-favorite="false" :favorite="favorites.includes(movie.id)" @select="selectedMovie = $event"
+            @toggle-favorite="toggleFavorite" />
         </TransitionGroup>
       </section>
     </template>
@@ -242,15 +210,50 @@ onMounted(fetchMovies)
 </template>
 
 <style scoped>
-.movies-page { display: grid; gap: 4px; }
+.movies-page {
+  display: grid;
+  gap: 4px;
+}
 
-.toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
 
-.search { position: relative; flex: 1 1 280px; max-width: 420px; }
-.search .material-symbols-rounded { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-3); pointer-events: none; }
-.search input { padding-left: 44px; border-radius: var(--radius-pill); }
+.search {
+  position: relative;
+  flex: 1 1 280px;
+  max-width: 420px;
+}
 
-.tabs { display: flex; gap: 4px; padding: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-pill); overflow-x: auto; max-width: 100%; }
+.search .material-symbols-rounded {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-3);
+  pointer-events: none;
+}
+
+.search input {
+  padding-left: 44px;
+  border-radius: var(--radius-pill);
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  overflow-x: auto;
+  max-width: 100%;
+}
 
 .tab {
   display: inline-flex;
@@ -267,8 +270,16 @@ onMounted(fetchMovies)
   border-radius: var(--radius-pill);
   transition: all var(--t-base) var(--ease);
 }
-.tab:hover { color: var(--azure); }
-.tab.active { color: #fff; background: var(--azure); box-shadow: var(--shadow-azure); }
+
+.tab:hover {
+  color: var(--azure);
+}
+
+.tab.active {
+  color: #fff;
+  background: var(--azure);
+  box-shadow: var(--shadow-azure);
+}
 
 .tab-count {
   min-width: 22px;
@@ -280,24 +291,72 @@ onMounted(fetchMovies)
   background: var(--azure-soft);
   border-radius: var(--radius-pill);
 }
-.tab.active .tab-count { color: var(--azure); background: #fff; }
 
-.result-count { margin-bottom: 16px; font-size: 0.85rem; color: var(--text-2); }
+.tab.active .tab-count {
+  color: var(--azure);
+  background: #fff;
+}
 
-.movie-section { margin-top: 24px; }
-.section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
-.section-heading h2 { margin: 0; font-size: 1.2rem; }
-.count { font-size: 0.85rem; font-weight: 500; color: var(--text-2); }
+.result-count {
+  margin-bottom: 16px;
+  font-size: 0.85rem;
+  color: var(--text-2);
+}
 
-.movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 24px; }
-.card-skeleton { aspect-ratio: 2 / 3.7; border-radius: var(--radius-lg); }
+.movie-section {
+  margin-top: 24px;
+}
 
-.cards-move { transition: transform var(--t-slow) var(--ease); }
-.cards-leave-active { display: none; }
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.count {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 24px;
+}
+
+.card-skeleton {
+  aspect-ratio: 2 / 3.7;
+  border-radius: var(--radius-lg);
+}
+
+.cards-move {
+  transition: transform var(--t-slow) var(--ease);
+}
+
+.cards-leave-active {
+  display: none;
+}
 
 @media (max-width: 520px) {
-  .movie-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  .toolbar { align-items: stretch; }
-  .search { max-width: none; }
+  .movie-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .toolbar {
+    align-items: stretch;
+  }
+
+  .search {
+    max-width: none;
+  }
 }
 </style>

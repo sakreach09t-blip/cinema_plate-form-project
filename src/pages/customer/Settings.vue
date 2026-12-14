@@ -98,14 +98,36 @@ async function handleSignOut() {
 </template>
 
 <style scoped>
-.settings-page { display: grid; gap: 20px; max-width: 760px; margin: 0 auto; }
-.settings-page .page-header { margin-bottom: 4px; }
+.settings-page {
+  display: grid;
+  gap: 20px;
+  max-width: 760px;
+  margin: 0 auto;
+}
 
-.block { display: grid; gap: 18px; padding: 24px; justify-items: start; }
-.block .field, .block .alert { width: 100%; }
+.settings-page .page-header {
+  margin-bottom: 4px;
+}
 
-.block-head { display: flex; align-items: center; gap: 14px; }
-.block-head > .material-symbols-rounded {
+.block {
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+  justify-items: start;
+}
+
+.block .field,
+.block .alert {
+  width: 100%;
+}
+
+.block-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.block-head>.material-symbols-rounded {
   display: grid;
   place-items: center;
   width: 46px;
@@ -114,12 +136,24 @@ async function handleSignOut() {
   background: var(--azure-soft);
   border-radius: 14px;
 }
-.block-head p { font-size: 0.85rem; color: var(--text-2); }
 
-input[readonly] { background: var(--surface-2); color: var(--text-2); }
+.block-head p {
+  font-size: 0.85rem;
+  color: var(--text-2);
+}
+
+input[readonly] {
+  background: var(--surface-2);
+  color: var(--text-2);
+}
 
 @media (max-width: 600px) {
-  .block { padding: 18px 16px; }
-  .block > .btn-danger { width: 100%; }
+  .block {
+    padding: 18px 16px;
+  }
+
+  .block>.btn-danger {
+    width: 100%;
+  }
 }
 </style>

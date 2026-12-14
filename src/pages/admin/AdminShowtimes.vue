@@ -50,12 +50,8 @@
             <label for="hall">Cinema Hall</label>
             <select id="hall" v-model="selectedHallId" required>
               <option value="" disabled>Select a hall</option>
-              <option
-                v-for="hall in availableHalls"
-                :key="hall.id"
-                :value="hall.id"
-                :disabled="!hall.is_active && hall.id !== selectedHallId"
-              >
+              <option v-for="hall in availableHalls" :key="hall.id" :value="hall.id"
+                :disabled="!hall.is_active && hall.id !== selectedHallId">
                 {{ hall.name }}{{ hall.is_active ? '' : ' (Inactive)' }}
               </option>
             </select>
@@ -92,11 +88,8 @@
         </Transition>
 
         <div class="form-actions">
-          <button
-            type="submit"
-            class="btn-primary"
-            :disabled="saving || loading || movies.length === 0 || availableHalls.length === 0"
-          >
+          <button type="submit" class="btn-primary"
+            :disabled="saving || loading || movies.length === 0 || availableHalls.length === 0">
             <span class="material-symbols-rounded">{{ isEditing ? 'save' : 'add' }}</span>
             {{ saving ? 'Saving...' : isEditing ? 'Save Changes' : 'Create Showtime' }}
           </button>
@@ -156,13 +149,8 @@
                 <span class="badge" :class="showtime.status">{{ showtime.status.replace('_', ' ') }}</span>
               </td>
               <td>
-                <button
-                  v-if="canEditShowtime(showtime)"
-                  type="button"
-                  class="btn-glass btn-sm"
-                  :disabled="saving"
-                  @click="editShowtime(showtime)"
-                >
+                <button v-if="canEditShowtime(showtime)" type="button" class="btn-glass btn-sm" :disabled="saving"
+                  @click="editShowtime(showtime)">
                   <span class="material-symbols-rounded icon-sm">edit</span>
                   Edit
                 </button>
@@ -563,39 +551,152 @@ onMounted(loadData)
 </script>
 
 <style scoped>
-.admin-showtimes { display: grid; gap: 20px; }
+.admin-showtimes {
+  display: grid;
+  gap: 20px;
+}
 
-.panel { display: grid; gap: 20px; padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); min-width: 0; }
-.section-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.section-heading p { font-size: 0.86rem; color: var(--text-2); }
+.panel {
+  display: grid;
+  gap: 20px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
 
-form { display: grid; gap: 20px; }
-.form-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.field small { font-size: 0.78rem; color: var(--warning); }
+.section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
 
-.duration-preview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 16px 18px; background: var(--azure-soft); border-radius: var(--radius-md); }
-.duration-preview span { display: block; font-size: 0.76rem; color: var(--text-2); }
-.duration-preview strong { color: var(--azure); }
+.section-heading p {
+  font-size: 0.86rem;
+  color: var(--text-2);
+}
 
-.form-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+form {
+  display: grid;
+  gap: 20px;
+}
 
-.table-wrap table { min-width: 900px; }
-.movie-name { font-weight: 600; }
-.price { font-weight: 600; color: var(--azure); }
-.time-cell { display: grid; }
-.time-cell span { font-size: 0.78rem; color: var(--text-2); }
-.count { display: inline-grid; place-items: center; min-width: 30px; padding: 2px 8px; font-weight: 600; background: var(--surface-2); border-radius: var(--radius-pill); }
-.locked-label { display: inline-flex; align-items: center; gap: 4px; font-size: 0.82rem; color: var(--text-2); }
-.table-note { display: flex; align-items: flex-start; gap: 6px; font-size: 0.82rem; color: var(--text-2); }
+.form-grid.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 
-.skeleton-stack { display: grid; gap: 10px; }
-.row-skeleton { height: 56px; }
-.spinning { animation: spin 0.9s linear infinite; }
+.field small {
+  font-size: 0.78rem;
+  color: var(--warning);
+}
 
-@media (max-width: 1000px) { .form-grid.three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.duration-preview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 16px 18px;
+  background: var(--azure-soft);
+  border-radius: var(--radius-md);
+}
+
+.duration-preview span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--text-2);
+}
+
+.duration-preview strong {
+  color: var(--azure);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.table-wrap table {
+  min-width: 900px;
+}
+
+.movie-name {
+  font-weight: 600;
+}
+
+.price {
+  font-weight: 600;
+  color: var(--azure);
+}
+
+.time-cell {
+  display: grid;
+}
+
+.time-cell span {
+  font-size: 0.78rem;
+  color: var(--text-2);
+}
+
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  padding: 2px 8px;
+  font-weight: 600;
+  background: var(--surface-2);
+  border-radius: var(--radius-pill);
+}
+
+.locked-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.82rem;
+  color: var(--text-2);
+}
+
+.table-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--text-2);
+}
+
+.skeleton-stack {
+  display: grid;
+  gap: 10px;
+}
+
+.row-skeleton {
+  height: 56px;
+}
+
+.spinning {
+  animation: spin 0.9s linear infinite;
+}
+
+@media (max-width: 1000px) {
+  .form-grid.three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 640px) {
-  .panel { padding: 18px 16px; }
-  .form-grid.three, .duration-preview { grid-template-columns: 1fr; }
-  .form-actions > * { flex: 1 1 100%; }
+  .panel {
+    padding: 18px 16px;
+  }
+
+  .form-grid.three,
+  .duration-preview {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions>* {
+    flex: 1 1 100%;
+  }
 }
 </style>

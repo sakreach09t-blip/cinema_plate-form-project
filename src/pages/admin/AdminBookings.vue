@@ -29,7 +29,8 @@
       <div class="filters">
         <div class="search-box">
           <span class="material-symbols-rounded">search</span>
-          <input v-model="searchQuery" type="search" placeholder="Search reference, customer or movie..." aria-label="Search bookings" />
+          <input v-model="searchQuery" type="search" placeholder="Search reference, customer or movie..."
+            aria-label="Search bookings" />
         </div>
         <select v-model="selectedStatus" aria-label="Filter by status">
           <option v-for="status in statuses" :key="status" :value="status">
@@ -111,15 +112,22 @@
               <div class="detail-row"><span>Phone</span><strong>{{ selectedBooking.customer_phone }}</strong></div>
               <div class="detail-row"><span>Movie</span><strong>{{ selectedBooking.movie_title }}</strong></div>
               <div class="detail-row"><span>Cinema Hall</span><strong>{{ selectedBooking.hall_name }}</strong></div>
-              <div class="detail-row"><span>Showtime</span><strong>{{ formatDate(selectedBooking.showtime_date) }}</strong></div>
-              <div class="detail-row"><span>Seats</span><strong>{{ selectedBooking.seats.join(', ') || 'No seats' }}</strong></div>
-              <div class="detail-row"><span>Booking Date</span><strong>{{ formatDate(selectedBooking.created_at) }}</strong></div>
-              <div class="detail-row"><span>Payment Method</span><strong>{{ selectedBooking.payment?.payment_method || 'Not submitted' }}</strong></div>
-              <div class="detail-row"><span>Transaction Reference</span><strong>{{ selectedBooking.payment?.transaction_reference || 'Not available' }}</strong></div>
-              <div class="detail-row"><span>Payment Status</span><strong>{{ statusLabel(selectedBooking.payment?.status || 'not_submitted') }}</strong></div>
+              <div class="detail-row"><span>Showtime</span><strong>{{ formatDate(selectedBooking.showtime_date)
+                  }}</strong></div>
+              <div class="detail-row"><span>Seats</span><strong>{{ selectedBooking.seats.join(', ') || 'No seats'
+                  }}</strong></div>
+              <div class="detail-row"><span>Booking Date</span><strong>{{ formatDate(selectedBooking.created_at)
+                  }}</strong></div>
+              <div class="detail-row"><span>Payment Method</span><strong>{{ selectedBooking.payment?.payment_method ||
+                  'Not submitted' }}</strong></div>
+              <div class="detail-row"><span>Transaction Reference</span><strong>{{
+                selectedBooking.payment?.transaction_reference || 'Not available' }}</strong></div>
+              <div class="detail-row"><span>Payment Status</span><strong>{{ statusLabel(selectedBooking.payment?.status
+                || 'not_submitted') }}</strong></div>
               <div class="detail-row">
                 <span>Checked In</span>
-                <strong>{{ selectedBooking.checked_in_at ? formatDate(selectedBooking.checked_in_at) : 'Not checked in' }}</strong>
+                <strong>{{ selectedBooking.checked_in_at ? formatDate(selectedBooking.checked_in_at) : 'Not checked in'
+                  }}</strong>
               </div>
               <div class="detail-total">
                 <span>Total Amount</span>
@@ -267,23 +275,23 @@ async function loadBookings() {
       await Promise.all([
         movieIds.length
           ? supabase
-              .from('movies')
-              .select('id, title, poster_url')
-              .in('id', movieIds)
+            .from('movies')
+            .select('id, title, poster_url')
+            .in('id', movieIds)
           : Promise.resolve({ data: [], error: null }),
 
         hallIds.length
           ? supabase
-              .from('cinema_halls')
-              .select('id, name')
-              .in('id', hallIds)
+            .from('cinema_halls')
+            .select('id, name')
+            .in('id', hallIds)
           : Promise.resolve({ data: [], error: null }),
 
         seatIds.length
           ? supabase
-              .from('seats')
-              .select('id, row_label, seat_number')
-              .in('id', seatIds)
+            .from('seats')
+            .select('id, row_label, seat_number')
+            .in('id', seatIds)
           : Promise.resolve({ data: [], error: null })
       ])
 
@@ -366,49 +374,206 @@ onMounted(loadBookings)
 </script>
 
 <style scoped>
-.admin-bookings { display: grid; gap: 20px; }
+.admin-bookings {
+  display: grid;
+  gap: 20px;
+}
 
-.summary-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 26px; color: #fff; background: var(--azure); border-radius: var(--radius-lg); box-shadow: var(--shadow-azure); }
-.summary-card span:first-child { font-size: 0.85rem; opacity: 0.85; }
-.summary-card h2 { font-size: 2.2rem; line-height: 1.1; }
-.summary-icon { display: grid; place-items: center; width: 56px; height: 56px; font-size: 28px; color: var(--azure); background: var(--violet); border-radius: 16px; }
+.summary-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 26px;
+  color: #fff;
+  background: var(--azure);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-azure);
+}
 
-.panel { display: grid; gap: 18px; padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); min-width: 0; }
-.panel-header p { font-size: 0.86rem; color: var(--text-2); }
+.summary-card span:first-child {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
 
-.filters { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 12px; }
-.search-box { position: relative; }
-.search-box .material-symbols-rounded { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-3); pointer-events: none; }
-.search-box input { padding-left: 44px; }
+.summary-card h2 {
+  font-size: 2.2rem;
+  line-height: 1.1;
+}
 
-.table-wrap { box-shadow: none; }
-.table-wrap table { min-width: 860px; }
-.reference { font-weight: 600; color: var(--azure); }
-td small { display: block; color: var(--text-2); font-size: 0.78rem; }
-.amount { font-weight: 600; }
+.summary-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  font-size: 28px;
+  color: var(--azure);
+  background: var(--violet);
+  border-radius: 16px;
+}
 
-.skeleton-stack { display: grid; gap: 10px; }
-.row-skeleton { height: 54px; }
-.retry { margin-left: 8px; }
-.spinning { animation: spin 0.9s linear infinite; }
+.panel {
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.panel-header p {
+  font-size: 0.86rem;
+  color: var(--text-2);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 12px;
+}
+
+.search-box {
+  position: relative;
+}
+
+.search-box .material-symbols-rounded {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-3);
+  pointer-events: none;
+}
+
+.search-box input {
+  padding-left: 44px;
+}
+
+.table-wrap {
+  box-shadow: none;
+}
+
+.table-wrap table {
+  min-width: 860px;
+}
+
+.reference {
+  font-weight: 600;
+  color: var(--azure);
+}
+
+td small {
+  display: block;
+  color: var(--text-2);
+  font-size: 0.78rem;
+}
+
+.amount {
+  font-weight: 600;
+}
+
+.skeleton-stack {
+  display: grid;
+  gap: 10px;
+}
+
+.row-skeleton {
+  height: 54px;
+}
+
+.retry {
+  margin-left: 8px;
+}
+
+.spinning {
+  animation: spin 0.9s linear infinite;
+}
 
 /* Details modal */
-.details-modal { display: grid; gap: 20px; padding: 24px; width: min(520px, 100%); }
-.details-modal header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.details-modal h2 { overflow-wrap: anywhere; }
-.detail-content { display: grid; }
-.detail-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--border); }
-.detail-row span { font-size: 0.84rem; color: var(--text-2); flex-shrink: 0; }
-.detail-row strong { text-align: right; font-size: 0.9rem; overflow-wrap: anywhere; }
-.detail-total { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding: 14px 16px; background: var(--azure-soft); border-radius: var(--radius-md); }
-.detail-total strong { font-size: 1.2rem; color: var(--azure); }
-.done-button { width: 100%; }
+.details-modal {
+  display: grid;
+  gap: 20px;
+  padding: 24px;
+  width: min(520px, 100%);
+}
+
+.details-modal header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.details-modal h2 {
+  overflow-wrap: anywhere;
+}
+
+.detail-content {
+  display: grid;
+}
+
+.detail-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-row span {
+  font-size: 0.84rem;
+  color: var(--text-2);
+  flex-shrink: 0;
+}
+
+.detail-row strong {
+  text-align: right;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.detail-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding: 14px 16px;
+  background: var(--azure-soft);
+  border-radius: var(--radius-md);
+}
+
+.detail-total strong {
+  font-size: 1.2rem;
+  color: var(--azure);
+}
+
+.done-button {
+  width: 100%;
+}
 
 @media (max-width: 640px) {
-  .panel { padding: 18px 16px; }
-  .filters { grid-template-columns: 1fr; }
-  .details-modal { padding: 20px 16px; }
-  .detail-row { flex-direction: column; gap: 2px; }
-  .detail-row strong { text-align: left; }
+  .panel {
+    padding: 18px 16px;
+  }
+
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .details-modal {
+    padding: 20px 16px;
+  }
+
+  .detail-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .detail-row strong {
+    text-align: left;
+  }
 }
 </style>

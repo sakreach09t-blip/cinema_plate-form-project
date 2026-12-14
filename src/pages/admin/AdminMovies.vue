@@ -24,12 +24,14 @@
 
           <div class="field">
             <label for="movie-duration">Duration (minutes) *</label>
-            <input id="movie-duration" v-model="movieForm.duration_minutes" type="number" min="1" placeholder="120" required />
+            <input id="movie-duration" v-model="movieForm.duration_minutes" type="number" min="1" placeholder="120"
+              required />
           </div>
 
           <div class="field full">
             <label for="movie-synopsis">Synopsis</label>
-            <textarea id="movie-synopsis" v-model="movieForm.synopsis" rows="4" placeholder="Write a short movie description..."></textarea>
+            <textarea id="movie-synopsis" v-model="movieForm.synopsis" rows="4"
+              placeholder="Write a short movie description..."></textarea>
           </div>
 
           <div class="field">
@@ -48,7 +50,8 @@
 
           <div class="field full">
             <label for="movie-trailer">Trailer URL</label>
-            <input id="movie-trailer" v-model="movieForm.trailer_url" type="url" placeholder="https://youtube.com/..." />
+            <input id="movie-trailer" v-model="movieForm.trailer_url" type="url"
+              placeholder="https://youtube.com/..." />
           </div>
 
           <div class="field full">
@@ -304,41 +307,155 @@ onMounted(loadMovies)
 </script>
 
 <style scoped>
-.admin-movies-page { display: grid; gap: 8px; }
+.admin-movies-page {
+  display: grid;
+  gap: 8px;
+}
 
-.panel { padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); margin-bottom: 32px; }
-.panel h2 { margin-bottom: 20px; }
+.panel {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 32px;
+}
 
-form { display: grid; gap: 20px; }
-.form-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px; }
+.panel h2 {
+  margin-bottom: 20px;
+}
 
-.poster-preview { display: flex; align-items: center; gap: 16px; margin-top: 14px; padding: 14px; background: var(--azure-soft); border-radius: var(--radius-md); }
-.poster-preview img { width: 70px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: var(--radius-sm); }
-.poster-status { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--success); }
-.poster-hint { font-size: 0.82rem; color: var(--text-2); }
+form {
+  display: grid;
+  gap: 20px;
+}
 
-.section-heading { margin-bottom: 16px; }
-.section-heading p { font-size: 0.88rem; color: var(--text-2); }
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
 
-.movie-grid { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-.card-skeleton { height: 190px; border-radius: var(--radius-lg); }
+.poster-preview {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 14px;
+  padding: 14px;
+  background: var(--azure-soft);
+  border-radius: var(--radius-md);
+}
 
-.movie-card { display: flex; gap: 16px; padding: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); transition: box-shadow var(--t-base) var(--ease), transform var(--t-base) var(--ease); }
-.movie-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.poster-preview img {
+  width: 70px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
 
-.movie-poster, .poster-placeholder { width: 96px; aspect-ratio: 2 / 3; flex-shrink: 0; object-fit: cover; border-radius: var(--radius-md); }
-.poster-placeholder { display: grid; place-items: center; color: var(--azure); background: var(--violet); }
+.poster-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--success);
+}
 
-.movie-info { display: grid; align-content: start; justify-items: start; gap: 6px; min-width: 0; }
-.movie-info h3 { overflow-wrap: anywhere; }
-.movie-info p { font-size: 0.84rem; color: var(--text-2); }
-.edit { margin-top: 6px; }
+.poster-hint {
+  font-size: 0.82rem;
+  color: var(--text-2);
+}
 
-.spinning { animation: spin 0.9s linear infinite; }
+.section-heading {
+  margin-bottom: 16px;
+}
+
+.section-heading p {
+  font-size: 0.88rem;
+  color: var(--text-2);
+}
+
+.movie-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.card-skeleton {
+  height: 190px;
+  border-radius: var(--radius-lg);
+}
+
+.movie-card {
+  display: flex;
+  gap: 16px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--t-base) var(--ease), transform var(--t-base) var(--ease);
+}
+
+.movie-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.movie-poster,
+.poster-placeholder {
+  width: 96px;
+  aspect-ratio: 2 / 3;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.poster-placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--azure);
+  background: var(--violet);
+}
+
+.movie-info {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.movie-info h3 {
+  overflow-wrap: anywhere;
+}
+
+.movie-info p {
+  font-size: 0.84rem;
+  color: var(--text-2);
+}
+
+.edit {
+  margin-top: 6px;
+}
+
+.spinning {
+  animation: spin 0.9s linear infinite;
+}
 
 @media (max-width: 560px) {
-  .panel { padding: 18px 16px; }
-  .movie-grid { grid-template-columns: 1fr; }
-  .form-actions > * { flex: 1 1 100%; }
+  .panel {
+    padding: 18px 16px;
+  }
+
+  .movie-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions>* {
+    flex: 1 1 100%;
+  }
 }
 </style>

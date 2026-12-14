@@ -34,15 +34,9 @@
       </div>
 
       <div class="filters" role="tablist" aria-label="Filter payments">
-        <button
-          v-for="filter in filters"
-          :key="filter.value"
-          type="button"
-          role="tab"
-          :aria-selected="activeFilter === filter.value"
-          :class="{ active: activeFilter === filter.value }"
-          @click="activeFilter = filter.value"
-        >
+        <button v-for="filter in filters" :key="filter.value" type="button" role="tab"
+          :aria-selected="activeFilter === filter.value" :class="{ active: activeFilter === filter.value }"
+          @click="activeFilter = filter.value">
           {{ filter.label }}
         </button>
       </div>
@@ -127,14 +121,17 @@
             </header>
 
             <div class="review-details">
-              <div><span>Booking reference</span><strong>{{ selectedPayment.booking?.booking_reference || selectedPayment.booking_id }}</strong></div>
+              <div><span>Booking reference</span><strong>{{ selectedPayment.booking?.booking_reference ||
+                  selectedPayment.booking_id }}</strong></div>
               <div><span>Customer</span><strong>{{ selectedPayment.customer?.full_name || 'Customer' }}</strong></div>
               <div><span>Movie</span><strong>{{ selectedPayment.movie?.title || 'Unavailable' }}</strong></div>
               <div><span>Showtime</span><strong>{{ formatDate(selectedPayment.showtime?.starts_at) }}</strong></div>
               <div><span>Selected seats</span><strong>{{ selectedPayment.seats || 'Unavailable' }}</strong></div>
               <div><span>Payment method</span><strong>{{ selectedPayment.payment_method }}</strong></div>
-              <div><span>Transaction reference</span><strong>{{ selectedPayment.transaction_reference || 'Not provided' }}</strong></div>
-              <div><span>Payment amount</span><strong class="amount">${{ Number(selectedPayment.amount).toFixed(2) }}</strong></div>
+              <div><span>Transaction reference</span><strong>{{ selectedPayment.transaction_reference || 'Not provided'
+                  }}</strong></div>
+              <div><span>Payment amount</span><strong class="amount">${{ Number(selectedPayment.amount).toFixed(2)
+                  }}</strong></div>
             </div>
 
             <div class="proof-section">
@@ -162,12 +159,8 @@
                   Admin note
                   <span v-if="decision === 'reject'">(required for rejection)</span>
                 </label>
-                <textarea
-                  id="admin-note"
-                  v-model="adminNote"
-                  rows="3"
-                  placeholder="Enter a verification note or rejection reason..."
-                ></textarea>
+                <textarea id="admin-note" v-model="adminNote" rows="3"
+                  placeholder="Enter a verification note or rejection reason..."></textarea>
               </div>
 
               <p v-if="actionError" class="alert error" role="alert">
@@ -509,61 +502,261 @@ onMounted(loadPayments)
 </script>
 
 <style scoped>
-.admin-payments { display: grid; gap: 20px; }
+.admin-payments {
+  display: grid;
+  gap: 20px;
+}
 
-.stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.stat-card { display: flex; align-items: center; gap: 14px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
-.stat-card > div { display: grid; }
-.stat-card > div span { font-size: 0.82rem; color: var(--text-2); }
-.stat-card strong { font-size: 1.7rem; letter-spacing: -0.02em; }
-.stat-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; }
-.stat-icon.amber { color: var(--warning); background: var(--warning-bg); }
-.stat-icon.green { color: var(--success); background: var(--success-bg); }
-.stat-icon.red { color: var(--danger); background: var(--danger-bg); }
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
 
-.panel { display: grid; gap: 18px; padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); min-width: 0; }
-.section-header p { font-size: 0.86rem; color: var(--text-2); }
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
 
-.filters { display: flex; gap: 4px; padding: 4px; width: fit-content; max-width: 100%; overflow-x: auto; background: var(--surface-2); border-radius: var(--radius-pill); }
-.filters button { min-height: 38px; padding: 0 18px; font-size: 0.86rem; font-weight: 500; color: var(--text-2); white-space: nowrap; background: transparent; border: 0; border-radius: var(--radius-pill); transition: all var(--t-base) var(--ease); }
-.filters button:hover { color: var(--azure); }
-.filters button.active { color: #fff; background: var(--azure); box-shadow: var(--shadow-azure); }
+.stat-card>div {
+  display: grid;
+}
 
-.table-wrap { box-shadow: none; }
-.table-wrap table { min-width: 960px; }
-td small { display: block; color: var(--text-2); font-size: 0.78rem; }
-.amount { font-weight: 600; color: var(--azure); }
+.stat-card>div span {
+  font-size: 0.82rem;
+  color: var(--text-2);
+}
 
-.skeleton-stack { display: grid; gap: 10px; }
-.row-skeleton { height: 54px; }
-.retry { margin-left: 8px; }
-.spinning { animation: spin 0.9s linear infinite; }
+.stat-card strong {
+  font-size: 1.7rem;
+  letter-spacing: -0.02em;
+}
+
+.stat-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+}
+
+.stat-icon.amber {
+  color: var(--warning);
+  background: var(--warning-bg);
+}
+
+.stat-icon.green {
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+.stat-icon.red {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.panel {
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.section-header p {
+  font-size: 0.86rem;
+  color: var(--text-2);
+}
+
+.filters {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  background: var(--surface-2);
+  border-radius: var(--radius-pill);
+}
+
+.filters button {
+  min-height: 38px;
+  padding: 0 18px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-2);
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-pill);
+  transition: all var(--t-base) var(--ease);
+}
+
+.filters button:hover {
+  color: var(--azure);
+}
+
+.filters button.active {
+  color: #fff;
+  background: var(--azure);
+  box-shadow: var(--shadow-azure);
+}
+
+.table-wrap {
+  box-shadow: none;
+}
+
+.table-wrap table {
+  min-width: 960px;
+}
+
+td small {
+  display: block;
+  color: var(--text-2);
+  font-size: 0.78rem;
+}
+
+.amount {
+  font-weight: 600;
+  color: var(--azure);
+}
+
+.skeleton-stack {
+  display: grid;
+  gap: 10px;
+}
+
+.row-skeleton {
+  height: 54px;
+}
+
+.retry {
+  margin-left: 8px;
+}
+
+.spinning {
+  animation: spin 0.9s linear infinite;
+}
 
 /* Review modal */
-.review-modal { display: grid; gap: 22px; padding: 24px; width: min(640px, 100%); }
-.modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.review-modal {
+  display: grid;
+  gap: 22px;
+  padding: 24px;
+  width: min(640px, 100%);
+}
 
-.review-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; padding: 16px; background: var(--surface-2); border-radius: var(--radius-md); }
-.review-details span { display: block; font-size: 0.74rem; color: var(--text-2); }
-.review-details strong { font-size: 0.9rem; overflow-wrap: anywhere; }
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
 
-.proof-section { display: grid; gap: 10px; }
-.proof-link { display: grid; gap: 8px; justify-items: start; color: var(--azure); font-size: 0.85rem; font-weight: 500; }
-.proof-link img { width: 100%; max-height: 320px; object-fit: contain; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-md); }
-.proof-link > span { display: inline-flex; align-items: center; gap: 4px; }
-.proof-skeleton { height: 200px; }
-.empty-note { display: flex; align-items: center; gap: 6px; font-size: 0.88rem; color: var(--text-2); }
+.review-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  padding: 16px;
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+}
 
-.decision-section { display: grid; gap: 14px; }
-.decision-buttons { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px; }
+.review-details span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-2);
+}
+
+.review-details strong {
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.proof-section {
+  display: grid;
+  gap: 10px;
+}
+
+.proof-link {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  color: var(--azure);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.proof-link img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.proof-link>span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.proof-skeleton {
+  height: 200px;
+}
+
+.empty-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--text-2);
+}
+
+.decision-section {
+  display: grid;
+  gap: 14px;
+}
+
+.decision-buttons {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
 
 @media (max-width: 720px) {
-  .stats-grid { grid-template-columns: 1fr; gap: 10px; }
-  .panel { padding: 18px 16px; }
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .panel {
+    padding: 18px 16px;
+  }
 }
+
 @media (max-width: 560px) {
-  .review-modal { padding: 20px 16px; }
-  .review-details { grid-template-columns: 1fr; }
-  .decision-buttons > * { flex: 1 1 100%; }
+  .review-modal {
+    padding: 20px 16px;
+  }
+
+  .review-details {
+    grid-template-columns: 1fr;
+  }
+
+  .decision-buttons>* {
+    flex: 1 1 100%;
+  }
 }
 </style>

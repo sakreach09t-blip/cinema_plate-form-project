@@ -1,4 +1,3 @@
-
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { supabase } from '../../services/supabase'
@@ -517,12 +516,8 @@ onUnmounted(() => {
         </p>
       </div>
 
-      <button
-        type="button"
-        class="refresh-button"
-        :disabled="membership.status === 'loading'"
-        @click="refreshMembership"
-      >
+      <button type="button" class="refresh-button" :disabled="membership.status === 'loading'"
+        @click="refreshMembership">
         <span class="material-symbols-rounded">refresh</span>
         Refresh
       </button>
@@ -586,11 +581,7 @@ onUnmounted(() => {
 
           <div class="membership-status-footer">
             <span>Discover more privileges with CineMax VIP.</span>
-            <button
-              class="btn-primary membership-action"
-              :disabled="purchaseUnavailable"
-              @click="openPurchase"
-            >
+            <button class="btn-primary membership-action" :disabled="purchaseUnavailable" @click="openPurchase">
               Upgrade to VIP
               <span class="material-symbols-rounded">arrow_forward</span>
             </button>
@@ -629,11 +620,7 @@ onUnmounted(() => {
 
           <div class="membership-status-footer">
             <span>Your VIP Pass does not automatically renew.</span>
-            <button
-              class="btn-secondary membership-action"
-              :disabled="purchaseUnavailable"
-              @click="openPurchase"
-            >
+            <button class="btn-secondary membership-action" :disabled="purchaseUnavailable" @click="openPurchase">
               Renew VIP Pass
               <span class="material-symbols-rounded">refresh</span>
             </button>
@@ -693,11 +680,7 @@ onUnmounted(() => {
 
           <div class="membership-status-footer">
             <span>Want to enjoy VIP privileges again?</span>
-            <button
-              class="btn-primary membership-action"
-              :disabled="purchaseUnavailable"
-              @click="openPurchase"
-            >
+            <button class="btn-primary membership-action" :disabled="purchaseUnavailable" @click="openPurchase">
               Renew VIP Pass
               <span class="material-symbols-rounded">refresh</span>
             </button>
@@ -727,11 +710,7 @@ onUnmounted(() => {
 
           <div class="membership-status-footer">
             <span>You can purchase a new VIP Pass at any time.</span>
-            <button
-              class="btn-primary membership-action"
-              :disabled="purchaseUnavailable"
-              @click="openPurchase"
-            >
+            <button class="btn-primary membership-action" :disabled="purchaseUnavailable" @click="openPurchase">
               Get VIP Pass
               <span class="material-symbols-rounded">arrow_forward</span>
             </button>
@@ -760,11 +739,7 @@ onUnmounted(() => {
           CineMax differently.
         </p>
 
-        <button
-          class="btn-primary vip-button"
-          :disabled="purchaseUnavailable"
-          @click="openPurchase"
-        >
+        <button class="btn-primary vip-button" :disabled="purchaseUnavailable" @click="openPurchase">
           Become a VIP
           <span class="material-symbols-rounded">arrow_forward</span>
         </button>
@@ -834,11 +809,7 @@ onUnmounted(() => {
           <li><span class="material-symbols-rounded">check_circle</span>Premium cinema experiences</li>
         </ul>
 
-        <button
-          class="btn-primary pricing-button"
-          :disabled="purchaseUnavailable"
-          @click="openPurchase"
-        >
+        <button class="btn-primary pricing-button" :disabled="purchaseUnavailable" @click="openPurchase">
           Upgrade to VIP
           <span class="material-symbols-rounded">arrow_forward</span>
         </button>
@@ -895,11 +866,7 @@ onUnmounted(() => {
             <p>Upgrade with the CineMax VIP Pass for $9.99/month.</p>
           </div>
 
-          <button
-            class="btn-primary comparison-button"
-            :disabled="purchaseUnavailable"
-            @click="openPurchase"
-          >
+          <button class="btn-primary comparison-button" :disabled="purchaseUnavailable" @click="openPurchase">
             Explore VIP
             <span class="material-symbols-rounded">arrow_forward</span>
           </button>
@@ -922,11 +889,7 @@ onUnmounted(() => {
       </div>
 
       <div class="benefits-grid">
-        <article
-          v-for="(benefit, index) in benefits"
-          :key="benefit.title"
-          class="benefit-card"
-        >
+        <article v-for="(benefit, index) in benefits" :key="benefit.title" class="benefit-card">
           <div class="benefit-top">
             <span class="benefit-number">0{{ index + 1 }}</span>
             <span class="material-symbols-rounded benefit-icon">{{ benefit.icon }}</span>
@@ -940,19 +903,10 @@ onUnmounted(() => {
 
     <!-- ABA PAYMENT MODAL -->
     <Transition name="fade">
-      <div
-        v-if="showPaymentModal"
-        class="payment-overlay"
-        @click.self="closePurchase"
-      >
+      <div v-if="showPaymentModal" class="payment-overlay" @click.self="closePurchase">
         <div class="payment-modal">
-          <button
-            type="button"
-            class="modal-close"
-            aria-label="Close payment window"
-            :disabled="isSubmitting"
-            @click="closePurchase"
-          >
+          <button type="button" class="modal-close" aria-label="Close payment window" :disabled="isSubmitting"
+            @click="closePurchase">
             <span class="material-symbols-rounded">close</span>
           </button>
 
@@ -999,24 +953,12 @@ onUnmounted(() => {
             </div>
 
             <label for="vip-reference">ABA transaction reference</label>
-            <input
-              id="vip-reference"
-              v-model="transactionReference"
-              type="text"
-              maxlength="150"
-              placeholder="Enter your transaction reference"
-              :disabled="isSubmitting || submissionUncertain"
-            >
+            <input id="vip-reference" v-model="transactionReference" type="text" maxlength="150"
+              placeholder="Enter your transaction reference" :disabled="isSubmitting || submissionUncertain">
 
             <label for="vip-proof">Payment screenshot</label>
-            <input
-              id="vip-proof"
-              ref="proofInput"
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              :disabled="isSubmitting || submissionUncertain"
-              @change="handleFileChange"
-            >
+            <input id="vip-proof" ref="proofInput" type="file" accept="image/jpeg,image/png,image/webp"
+              :disabled="isSubmitting || submissionUncertain" @change="handleFileChange">
 
             <p v-if="proofFile" class="selected-file">
               <span class="material-symbols-rounded">image</span>
@@ -1028,12 +970,7 @@ onUnmounted(() => {
             </p>
           </div>
 
-          <div
-            v-if="paymentMessage"
-            class="payment-message"
-            :class="paymentMessageType"
-            role="status"
-          >
+          <div v-if="paymentMessage" class="payment-message" :class="paymentMessageType" role="status">
             <span class="material-symbols-rounded">
               {{ paymentMessageType === 'success' ? 'check_circle' : 'info' }}
             </span>
@@ -1050,15 +987,12 @@ onUnmounted(() => {
             </p>
           </div>
 
-          <button
-            type="button"
-            class="btn-primary submit-payment-button"
-            :disabled="purchaseUnavailable || submissionUncertain"
-            @click="submitVIPPayment"
-          >
+          <button type="button" class="btn-primary submit-payment-button"
+            :disabled="purchaseUnavailable || submissionUncertain" @click="submitVIPPayment">
             <span v-if="isSubmitting" class="material-symbols-rounded spin">progress_activity</span>
             <span v-else class="material-symbols-rounded">verified</span>
-            {{ isSubmitting ? 'Submitting...' : submissionUncertain ? 'Check membership before retrying' : 'Submit VIP Payment' }}
+            {{ isSubmitting ? 'Submitting...' : submissionUncertain ? 'Check membership before retrying' : 'Submit VIP'
+            Payment' }}
           </button>
 
           <p class="manual-renewal-note">
@@ -1225,7 +1159,7 @@ onUnmounted(() => {
   border-top: 1px solid var(--border);
 }
 
-.membership-status-footer > span {
+.membership-status-footer>span {
   color: var(--text-2);
   font-size: 12px;
   line-height: 1.6;
@@ -1293,7 +1227,7 @@ onUnmounted(() => {
   display: block;
 }
 
-.hero-content > p {
+.hero-content>p {
   max-width: 490px;
   color: var(--text-2);
   line-height: 1.8;
@@ -1354,7 +1288,7 @@ onUnmounted(() => {
   text-align: center;
 }
 
-.vip-intro > div {
+.vip-intro>div {
   max-width: 680px;
   margin: auto;
 }
@@ -1655,7 +1589,7 @@ onUnmounted(() => {
   font-size: 24px;
 }
 
-.section-heading > p {
+.section-heading>p {
   max-width: 300px;
   margin: 0;
   color: var(--text-2);
@@ -1679,7 +1613,7 @@ onUnmounted(() => {
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   transition: transform var(--t-base) var(--ease),
-              border-color var(--t-base) var(--ease);
+    border-color var(--t-base) var(--ease);
 }
 
 .benefit-card:hover {
@@ -2044,7 +1978,9 @@ onUnmounted(() => {
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .fade-enter-active,
@@ -2104,7 +2040,7 @@ onUnmounted(() => {
     display: block;
   }
 
-  .section-heading > p {
+  .section-heading>p {
     margin-top: 12px;
   }
 

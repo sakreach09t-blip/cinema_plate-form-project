@@ -41,12 +41,8 @@
     <template v-else-if="showtime">
       <!-- MOVIE INFORMATION -->
       <section class="movie-summary">
-        <img
-          v-if="showtime.movies?.poster_url"
-          :src="showtime.movies.poster_url"
-          :alt="showtime.movies.title"
-          class="movie-poster"
-        />
+        <img v-if="showtime.movies?.poster_url" :src="showtime.movies.poster_url" :alt="showtime.movies.title"
+          class="movie-poster" />
         <div v-else class="movie-poster poster-placeholder">
           <span class="material-symbols-rounded">movie</span>
         </div>
@@ -54,8 +50,10 @@
         <div class="movie-information">
           <h2>{{ showtime.movies?.title }}</h2>
           <p><span class="material-symbols-rounded icon-sm">meeting_room</span> {{ showtime.cinema_halls?.name }}</p>
-          <p><span class="material-symbols-rounded icon-sm">event</span> {{ new Date(showtime.starts_at).toLocaleString() }}</p>
-          <p><span class="material-symbols-rounded icon-sm">schedule</span> {{ showtime.movies?.duration_minutes }} minutes</p>
+          <p><span class="material-symbols-rounded icon-sm">event</span> {{ new
+            Date(showtime.starts_at).toLocaleString() }}</p>
+          <p><span class="material-symbols-rounded icon-sm">schedule</span> {{ showtime.movies?.duration_minutes }}
+            minutes</p>
           <strong class="seat-price">${{ Number(showtime.base_price).toFixed(2) }} / seat</strong>
         </div>
       </section>
@@ -110,23 +108,15 @@
               <div class="seat-map">
                 <div v-for="row in rows" :key="row.label" class="seat-row">
                   <span class="row-label">{{ row.label }}</span>
-                  <button
-                    v-for="seat in row.seats"
-                    :key="seat.seat_id"
-                    type="button"
-                    class="seat"
-                    :class="{
-                      available: seat.seat_status === 'available' && !isSelected(seat.seat_id),
-                      selected: isSelected(seat.seat_id),
-                      reserved: seat.seat_status === 'reserved',
-                      booked: seat.seat_status === 'booked'
-                    }"
-                    :disabled="seat.seat_status !== 'available' || reservationIds.length > 0"
+                  <button v-for="seat in row.seats" :key="seat.seat_id" type="button" class="seat" :class="{
+                    available: seat.seat_status === 'available' && !isSelected(seat.seat_id),
+                    selected: isSelected(seat.seat_id),
+                    reserved: seat.seat_status === 'reserved',
+                    booked: seat.seat_status === 'booked'
+                  }" :disabled="seat.seat_status !== 'available' || reservationIds.length > 0"
                     :title="`${seat.row_label}${seat.seat_number} - ${seat.seat_status}`"
                     :aria-label="`Seat ${seat.row_label}${seat.seat_number}, ${seat.seat_status}`"
-                    :aria-pressed="isSelected(seat.seat_id)"
-                    @click="toggleSeat(seat)"
-                  >
+                    :aria-pressed="isSelected(seat.seat_id)" @click="toggleSeat(seat)">
                     {{ seat.seat_number }}
                   </button>
                   <span class="row-label">{{ row.label }}</span>
@@ -173,34 +163,24 @@
             <form class="payment-form" @submit.prevent="submitPayment">
               <div class="field">
                 <label for="transaction-reference">ABA Transaction Reference</label>
-                <input
-                  id="transaction-reference"
-                  v-model="transactionReference"
-                  type="text"
-                  maxlength="120"
-                  autocomplete="off"
-                  placeholder="Enter transaction reference"
-                  required
-                />
+                <input id="transaction-reference" v-model="transactionReference" type="text" maxlength="120"
+                  autocomplete="off" placeholder="Enter transaction reference" required />
               </div>
 
               <div class="field">
                 <label for="payment-proof">Payment Screenshot</label>
-                <input
-                  id="payment-proof"
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp"
-                  required
-                  @change="handleProofChange"
-                />
+                <input id="payment-proof" type="file" accept="image/jpeg,image/png,image/webp" required
+                  @change="handleProofChange" />
                 <small class="input-hint">JPG, PNG, or WebP. Maximum file size: 5 MB.</small>
               </div>
 
-              <img v-if="proofPreviewUrl" :src="proofPreviewUrl" alt="Payment screenshot preview" class="proof-preview" />
+              <img v-if="proofPreviewUrl" :src="proofPreviewUrl" alt="Payment screenshot preview"
+                class="proof-preview" />
 
               <p class="privacy-note">
                 <span class="material-symbols-rounded icon-sm">lock</span>
-                Your payment screenshot is stored privately and can only be accessed by you and authorized administrators.
+                Your payment screenshot is stored privately and can only be accessed by you and authorized
+                administrators.
               </p>
 
               <p v-if="errorMessage" class="alert error" role="alert">
@@ -241,23 +221,13 @@
             <span class="material-symbols-rounded">error</span>{{ errorMessage }}
           </p>
 
-          <button
-            v-if="reservationIds.length === 0"
-            type="button"
-            class="btn-primary reserve-button"
-            :disabled="selectedSeatIds.length === 0 || reserving"
-            @click="reserveSeats"
-          >
+          <button v-if="reservationIds.length === 0" type="button" class="btn-primary reserve-button"
+            :disabled="selectedSeatIds.length === 0 || reserving" @click="reserveSeats">
             {{ reserving ? 'Reserving seats...' : 'Reserve Selected Seats' }}
           </button>
 
-          <button
-            v-else
-            type="button"
-            class="btn-primary reserve-button"
-            :disabled="remainingSeconds <= 0"
-            @click="continueToPayment"
-          >
+          <button v-else type="button" class="btn-primary reserve-button" :disabled="remainingSeconds <= 0"
+            @click="continueToPayment">
             Continue to ABA Payment
             <span class="material-symbols-rounded icon-sm">arrow_forward</span>
           </button>
@@ -866,51 +836,232 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-.seat-selection-page { max-width: 1100px; margin: 0 auto; }
-.back-button { margin: 0 0 8px -14px; }
+.seat-selection-page {
+  max-width: 1100px;
+  margin: 0 auto;
+}
 
-.steps { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.steps li { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; font-size: 0.82rem; font-weight: 500; color: var(--text-2); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-pill); transition: all var(--t-base) var(--ease); }
-.steps li.active { color: #fff; background: var(--azure); border-color: var(--azure); }
-.steps li.done { color: var(--success); background: var(--success-bg); border-color: transparent; }
+.back-button {
+  margin: 0 0 8px -14px;
+}
 
-.loading-grid { display: grid; gap: 16px; }
-.summary-skeleton { height: 150px; border-radius: var(--radius-lg); }
-.map-skeleton { height: 360px; border-radius: var(--radius-lg); }
+.steps {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  transition: all var(--t-base) var(--ease);
+}
+
+.steps li.active {
+  color: #fff;
+  background: var(--azure);
+  border-color: var(--azure);
+}
+
+.steps li.done {
+  color: var(--success);
+  background: var(--success-bg);
+  border-color: transparent;
+}
+
+.loading-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.summary-skeleton {
+  height: 150px;
+  border-radius: var(--radius-lg);
+}
+
+.map-skeleton {
+  height: 360px;
+  border-radius: var(--radius-lg);
+}
 
 /* Movie summary */
-.movie-summary { display: flex; gap: 20px; padding: 18px; margin-bottom: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
-.movie-poster { width: 96px; aspect-ratio: 2 / 3; flex-shrink: 0; object-fit: cover; border-radius: var(--radius-md); }
-.poster-placeholder { display: grid; place-items: center; color: var(--azure); background: var(--violet); }
-.movie-information { display: grid; align-content: center; gap: 4px; min-width: 0; }
-.movie-information h2 { overflow-wrap: anywhere; }
-.movie-information p { display: flex; align-items: center; gap: 6px; font-size: 0.88rem; color: var(--text-2); }
-.seat-price { margin-top: 4px; color: var(--azure); }
+.movie-summary {
+  display: flex;
+  gap: 20px;
+  padding: 18px;
+  margin-bottom: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.movie-poster {
+  width: 96px;
+  aspect-ratio: 2 / 3;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.poster-placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--azure);
+  background: var(--violet);
+}
+
+.movie-information {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.movie-information h2 {
+  overflow-wrap: anywhere;
+}
+
+.movie-information p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--text-2);
+}
+
+.seat-price {
+  margin-top: 4px;
+  color: var(--azure);
+}
 
 /* Layout */
-.booking-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
-.main-column { min-width: 0; }
+.booking-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: start;
+}
 
-.seat-section { display: grid; gap: 22px; padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.main-column {
+  min-width: 0;
+}
 
-.seat-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 0.82rem; color: var(--text-2); }
-.seat-legend span { display: inline-flex; align-items: center; gap: 8px; }
-.legend-seat { width: 18px; height: 18px; border-radius: 6px 6px 4px 4px; border: 2px solid transparent; }
-.legend-seat.available { background: #fff; border-color: var(--azure); }
-.legend-seat.selected { background: var(--azure); border-color: var(--azure); }
-.legend-seat.reserved { background: var(--violet); border-color: var(--violet-strong); }
-.legend-seat.booked { background: #e4e7ef; border-color: #e4e7ef; }
+.seat-section {
+  display: grid;
+  gap: 22px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
 
-.seat-scroll { overflow-x: auto; padding-bottom: 10px; -webkit-overflow-scrolling: touch; }
-.seat-scroll > * { min-width: max-content; margin-inline: auto; }
+.seat-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 0.82rem;
+  color: var(--text-2);
+}
 
-.screen-area { display: grid; justify-items: center; gap: 6px; margin-bottom: 28px; }
-.screen { width: min(420px, 80%); height: 10px; background: linear-gradient(180deg, var(--azure), rgba(27, 78, 245, 0.2)); border-radius: 50% 50% 0 0 / 100% 100% 0 0; box-shadow: 0 14px 30px rgba(27, 78, 245, 0.25); }
-.screen-area span { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text-3); }
+.seat-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
 
-.seat-map { display: grid; gap: 8px; justify-content: center; }
-.seat-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
-.row-label { width: 22px; text-align: center; font-size: 0.8rem; font-weight: 600; color: var(--text-2); }
+.legend-seat {
+  width: 18px;
+  height: 18px;
+  border-radius: 6px 6px 4px 4px;
+  border: 2px solid transparent;
+}
+
+.legend-seat.available {
+  background: #fff;
+  border-color: var(--azure);
+}
+
+.legend-seat.selected {
+  background: var(--azure);
+  border-color: var(--azure);
+}
+
+.legend-seat.reserved {
+  background: var(--violet);
+  border-color: var(--violet-strong);
+}
+
+.legend-seat.booked {
+  background: #e4e7ef;
+  border-color: #e4e7ef;
+}
+
+.seat-scroll {
+  overflow-x: auto;
+  padding-bottom: 10px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.seat-scroll>* {
+  min-width: max-content;
+  margin-inline: auto;
+}
+
+.screen-area {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin-bottom: 28px;
+}
+
+.screen {
+  width: min(420px, 80%);
+  height: 10px;
+  background: linear-gradient(180deg, var(--azure), rgba(27, 78, 245, 0.2));
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  box-shadow: 0 14px 30px rgba(27, 78, 245, 0.25);
+}
+
+.screen-area span {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.seat-map {
+  display: grid;
+  gap: 8px;
+  justify-content: center;
+}
+
+.seat-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.row-label {
+  width: 22px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-2);
+}
 
 .seat {
   display: grid;
@@ -923,61 +1074,281 @@ onUnmounted(() => {
   border-radius: 10px 10px 6px 6px;
   transition: transform var(--t-fast) var(--ease), background var(--t-base), color var(--t-base), border-color var(--t-base), box-shadow var(--t-base);
 }
-.seat.available { color: var(--azure); background: #fff; border-color: var(--azure); }
-.seat.available:hover:not(:disabled) { transform: translateY(-2px); background: var(--azure-soft); }
-.seat.available:active:not(:disabled) { transform: scale(0.92); }
-.seat.selected { color: #fff; background: var(--azure); border-color: var(--azure); box-shadow: var(--shadow-azure); animation: pop 320ms var(--ease); }
-.seat.reserved { color: var(--violet-ink); background: var(--violet); border-color: var(--violet-strong); }
-.seat.booked { color: var(--text-3); background: #e4e7ef; border-color: #e4e7ef; }
-.seat:disabled { cursor: not-allowed; }
-.seat.selected:disabled { opacity: 1; }
 
-.refresh-button { justify-self: start; }
+.seat.available {
+  color: var(--azure);
+  background: #fff;
+  border-color: var(--azure);
+}
+
+.seat.available:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: var(--azure-soft);
+}
+
+.seat.available:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.seat.selected {
+  color: #fff;
+  background: var(--azure);
+  border-color: var(--azure);
+  box-shadow: var(--shadow-azure);
+  animation: pop 320ms var(--ease);
+}
+
+.seat.reserved {
+  color: var(--violet-ink);
+  background: var(--violet);
+  border-color: var(--violet-strong);
+}
+
+.seat.booked {
+  color: var(--text-3);
+  background: #e4e7ef;
+  border-color: #e4e7ef;
+}
+
+.seat:disabled {
+  cursor: not-allowed;
+}
+
+.seat.selected:disabled {
+  opacity: 1;
+}
+
+.refresh-button {
+  justify-self: start;
+}
 
 /* Summary */
-.booking-summary { display: grid; gap: 14px; padding: 22px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); position: sticky; top: calc(var(--topbar-h) + 16px); }
-.summary-line { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 12px; font-size: 0.9rem; border-bottom: 1px solid var(--border); }
-.summary-line span { color: var(--text-2); }
-.summary-line strong { text-align: right; overflow-wrap: anywhere; }
-.summary-line.total { padding: 12px 14px; background: var(--azure-soft); border: 0; border-radius: var(--radius-md); }
-.summary-line.total strong { font-size: 1.2rem; color: var(--azure); }
+.booking-summary {
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: calc(var(--topbar-h) + 16px);
+}
 
-.reservation-timer { display: grid; justify-items: center; gap: 2px; padding: 16px; text-align: center; background: var(--warning-bg); border-radius: var(--radius-md); }
-.reservation-timer p { display: flex; align-items: center; gap: 6px; font-size: 0.84rem; color: var(--warning); }
-.reservation-timer strong { font-size: 2rem; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; color: var(--warning); }
-.reservation-timer span { font-size: 0.78rem; color: var(--text-2); }
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
 
-.reserve-button { width: 100%; min-height: 50px; }
+.summary-line span {
+  color: var(--text-2);
+}
+
+.summary-line strong {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.summary-line.total {
+  padding: 12px 14px;
+  background: var(--azure-soft);
+  border: 0;
+  border-radius: var(--radius-md);
+}
+
+.summary-line.total strong {
+  font-size: 1.2rem;
+  color: var(--azure);
+}
+
+.reservation-timer {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 16px;
+  text-align: center;
+  background: var(--warning-bg);
+  border-radius: var(--radius-md);
+}
+
+.reservation-timer p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: var(--warning);
+}
+
+.reservation-timer strong {
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--warning);
+}
+
+.reservation-timer span {
+  font-size: 0.78rem;
+  color: var(--text-2);
+}
+
+.reserve-button {
+  width: 100%;
+  min-height: 50px;
+}
 
 /* Confirmation */
-.confirmation-panel { max-width: 560px; margin: 0 auto; position: static; text-align: center; padding: 32px 24px; }
-.confirmation-icon { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 4px; color: #fff; background: var(--success); border-radius: 50%; }
-.confirmation-panel p { color: var(--text-2); }
-.confirmation-panel .summary-line { text-align: left; }
-.pending-note { display: flex; align-items: flex-start; gap: 8px; padding: 14px; font-size: 0.84rem; text-align: left; background: var(--azure-soft); border-radius: var(--radius-md); }
+.confirmation-panel {
+  max-width: 560px;
+  margin: 0 auto;
+  position: static;
+  text-align: center;
+  padding: 32px 24px;
+}
+
+.confirmation-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 4px;
+  color: #fff;
+  background: var(--success);
+  border-radius: 50%;
+}
+
+.confirmation-panel p {
+  color: var(--text-2);
+}
+
+.confirmation-panel .summary-line {
+  text-align: left;
+}
+
+.pending-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 14px;
+  font-size: 0.84rem;
+  text-align: left;
+  background: var(--azure-soft);
+  border-radius: var(--radius-md);
+}
 
 /* Payment */
-.payment-panel { display: grid; gap: 24px; padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
-.payment-heading { display: grid; gap: 6px; }
-.payment-heading p { color: var(--text-2); }
+.payment-panel {
+  display: grid;
+  gap: 24px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
 
-.payment-top { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 20px; align-items: stretch; }
-.qr-card { display: grid; justify-items: center; gap: 6px; padding: 18px; text-align: center; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-lg); }
-.qr-card span { font-size: 0.82rem; color: var(--text-2); }
-.aba-qr { width: 100%; max-width: 220px; height: auto; background: #fff; border-radius: var(--radius-md); }
+.payment-heading {
+  display: grid;
+  gap: 6px;
+}
 
-.amount-card { display: grid; align-content: center; gap: 4px; padding: 24px; color: #fff; background: var(--azure); border-radius: var(--radius-lg); box-shadow: var(--shadow-azure); }
-.amount-card span { font-size: 0.86rem; opacity: 0.85; }
-.amount-card strong { font-size: clamp(2rem, 1.4rem + 2vw, 2.8rem); letter-spacing: -0.02em; }
-.amount-card small { font-size: 0.84rem; opacity: 0.9; overflow-wrap: anywhere; }
+.payment-heading p {
+  color: var(--text-2);
+}
 
-.payment-instructions { display: grid; gap: 10px; margin: 0; padding-left: 22px; font-size: 0.9rem; color: var(--text-2); }
-.payment-instructions li::marker { color: var(--azure); font-weight: 700; }
-.payment-instructions strong { color: var(--text); }
+.payment-top {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
 
-.payment-form { display: grid; gap: 16px; }
-.input-hint { font-size: 0.78rem; color: var(--text-2); }
-input[type='file'] { padding: 9px 12px; }
+.qr-card {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 18px;
+  text-align: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.qr-card span {
+  font-size: 0.82rem;
+  color: var(--text-2);
+}
+
+.aba-qr {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  background: #fff;
+  border-radius: var(--radius-md);
+}
+
+.amount-card {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  padding: 24px;
+  color: #fff;
+  background: var(--azure);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-azure);
+}
+
+.amount-card span {
+  font-size: 0.86rem;
+  opacity: 0.85;
+}
+
+.amount-card strong {
+  font-size: clamp(2rem, 1.4rem + 2vw, 2.8rem);
+  letter-spacing: -0.02em;
+}
+
+.amount-card small {
+  font-size: 0.84rem;
+  opacity: 0.9;
+  overflow-wrap: anywhere;
+}
+
+.payment-instructions {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 22px;
+  font-size: 0.9rem;
+  color: var(--text-2);
+}
+
+.payment-instructions li::marker {
+  color: var(--azure);
+  font-weight: 700;
+}
+
+.payment-instructions strong {
+  color: var(--text);
+}
+
+.payment-form {
+  display: grid;
+  gap: 16px;
+}
+
+.input-hint {
+  font-size: 0.78rem;
+  color: var(--text-2);
+}
+
+input[type='file'] {
+  padding: 9px 12px;
+}
+
 input[type='file']::file-selector-button {
   margin-right: 12px;
   padding: 8px 14px;
@@ -989,27 +1360,73 @@ input[type='file']::file-selector-button {
   font-weight: 700;
   cursor: pointer;
 }
+
 input[type='file']::file-selector-button:hover {
   background: var(--azure-hover);
 }
+
 input[type='file']::file-selector-button:active {
   background: var(--azure-press);
 }
-.proof-preview { width: 100%; max-height: 300px; object-fit: contain; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-md); }
-.privacy-note { display: flex; align-items: flex-start; gap: 6px; font-size: 0.8rem; color: var(--text-2); }
+
+.proof-preview {
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.privacy-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-2);
+}
 
 @media (max-width: 900px) {
-  .booking-layout { grid-template-columns: 1fr; }
-  .booking-summary { position: static; }
-  .payment-top { grid-template-columns: 1fr; }
+  .booking-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-summary {
+    position: static;
+  }
+
+  .payment-top {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 560px) {
-  .movie-summary { gap: 14px; padding: 14px; }
-  .movie-poster { width: 76px; }
-  .seat-section, .payment-panel, .booking-summary { padding: 18px 14px; }
-  .seat { width: 34px; height: 34px; }
-  .seat-row { gap: 4px; }
-  .seat-map { gap: 6px; }
+  .movie-summary {
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .movie-poster {
+    width: 76px;
+  }
+
+  .seat-section,
+  .payment-panel,
+  .booking-summary {
+    padding: 18px 14px;
+  }
+
+  .seat {
+    width: 34px;
+    height: 34px;
+  }
+
+  .seat-row {
+    gap: 4px;
+  }
+
+  .seat-map {
+    gap: 6px;
+  }
 }
 </style>

@@ -7,16 +7,8 @@
         <p class="subtitle">View your reservations and movie tickets.</p>
       </div>
 
-      <button
-        type="button"
-        class="btn-glass"
-        :disabled="loading"
-        @click="loadBookings"
-      >
-        <span
-          class="material-symbols-rounded"
-          :class="{ spinning: loading }"
-        >refresh</span>
+      <button type="button" class="btn-glass" :disabled="loading" @click="loadBookings">
+        <span class="material-symbols-rounded" :class="{ spinning: loading }">refresh</span>
         {{ loading ? 'Loading' : 'Refresh' }}
       </button>
     </header>
@@ -26,18 +18,11 @@
       {{ errorMessage }}
     </div>
 
-    <div
-      v-if="loading && bookings.length === 0"
-      class="booking-list"
-      aria-busy="true"
-    >
+    <div v-if="loading && bookings.length === 0" class="booking-list" aria-busy="true">
       <div v-for="n in 3" :key="n" class="skeleton card-skeleton"></div>
     </div>
 
-    <div
-      v-else-if="!loading && bookings.length === 0 && !errorMessage"
-      class="empty-state"
-    >
+    <div v-else-if="!loading && bookings.length === 0 && !errorMessage" class="empty-state">
       <span class="material-symbols-rounded">confirmation_number</span>
       <h2>No bookings yet</h2>
       <p>Your movie reservations will appear here.</p>
@@ -48,11 +33,7 @@
     </div>
 
     <TransitionGroup v-else name="list" tag="section" class="booking-list">
-      <article
-        v-for="booking in bookings"
-        :key="booking.id"
-        class="booking-card"
-      >
+      <article v-for="booking in bookings" :key="booking.id" class="booking-card">
         <div class="booking-top">
           <span class="booking-reference">
             <span class="material-symbols-rounded icon-sm">
@@ -67,19 +48,10 @@
         </div>
 
         <div class="booking-content">
-          <img
-            v-if="booking.movie?.poster_url"
-            :src="booking.movie.poster_url"
-            :alt="booking.movie.title"
-            class="poster"
-            loading="lazy"
-          />
+          <img v-if="booking.movie?.poster_url" :src="booking.movie.poster_url" :alt="booking.movie.title"
+            class="poster" loading="lazy" />
 
-          <div
-            v-else
-            class="poster poster-placeholder"
-            aria-hidden="true"
-          >
+          <div v-else class="poster poster-placeholder" aria-hidden="true">
             <span class="material-symbols-rounded">movie</span>
           </div>
 
@@ -138,38 +110,27 @@
             Payment: {{ booking.paymentStatus || 'Not submitted' }}
           </span>
 
-          <button
-            v-if="canViewTicket(booking)"
-            type="button"
-            class="btn-primary btn-sm"
-            @click="openTicket(booking.id)"
-          >
+          <button v-if="canViewTicket(booking)" type="button" class="btn-primary btn-sm"
+            @click="openTicket(booking.id)">
             View Digital Ticket
             <span class="material-symbols-rounded icon-sm">
               arrow_forward
             </span>
           </button>
 
-          <span
-            v-else-if="booking.status === 'confirmed' && booking.paymentStatus === 'submitted'"
-            class="pending-note"
-          >
+          <span v-else-if="booking.status === 'confirmed' && booking.paymentStatus === 'submitted'"
+            class="pending-note">
             <span class="material-symbols-rounded icon-sm">schedule</span>
             Payment awaiting verification. QR unavailable.
           </span>
 
-          <span
-            v-else-if="booking.status === 'confirmed' && booking.paymentStatus === 'rejected'"
-            class="rejected-note"
-          >
+          <span v-else-if="booking.status === 'confirmed' && booking.paymentStatus === 'rejected'"
+            class="rejected-note">
             <span class="material-symbols-rounded icon-sm">warning</span>
             Payment evidence rejected. QR unavailable.
           </span>
 
-          <span
-            v-else-if="booking.status === 'confirmed'"
-            class="pending-note"
-          >
+          <span v-else-if="booking.status === 'confirmed'" class="pending-note">
             <span class="material-symbols-rounded icon-sm">info</span>
             Ticket unavailable
           </span>
@@ -191,10 +152,7 @@
         </div>
 
         <!-- Cancellation and refund information -->
-        <div
-          v-if="booking.status === 'cancelled' && booking.refund"
-          class="refund-info"
-        >
+        <div v-if="booking.status === 'cancelled' && booking.refund" class="refund-info">
           <div class="refund-heading">
             <span class="material-symbols-rounded">currency_exchange</span>
             Refund request
@@ -214,32 +172,20 @@
             </span>
           </div>
 
-          <p
-            v-if="booking.refund.status === 'pending_review'"
-            class="refund-note"
-          >
+          <p v-if="booking.refund.status === 'pending_review'" class="refund-note">
             Your refund request is waiting for cinema staff to review.
           </p>
 
-          <p
-            v-else-if="booking.refund.status === 'completed'"
-            class="refund-note"
-          >
+          <p v-else-if="booking.refund.status === 'completed'" class="refund-note">
             Your refund has been completed.
           </p>
 
-          <p
-            v-else-if="booking.refund.status === 'rejected'"
-            class="refund-note"
-          >
+          <p v-else-if="booking.refund.status === 'rejected'" class="refund-note">
             Your refund request was rejected. Please contact cinema staff.
           </p>
         </div>
 
-        <div
-          v-if="booking.status === 'cancelled' && !booking.refund"
-          class="refund-info"
-        >
+        <div v-if="booking.status === 'cancelled' && !booking.refund" class="refund-info">
           <p class="refund-note">
             No refund request is currently available. Please contact cinema staff.
           </p>
@@ -357,14 +303,14 @@ async function loadBookings() {
     ] = await Promise.all([
       movieIds.length
         ? supabase.from('movies')
-            .select('id, title, poster_url')
-            .in('id', movieIds)
+          .select('id, title, poster_url')
+          .in('id', movieIds)
         : Promise.resolve({ data: [], error: null }),
 
       hallIds.length
         ? supabase.from('cinema_halls')
-            .select('id, name')
-            .in('id', hallIds)
+          .select('id, name')
+          .in('id', hallIds)
         : Promise.resolve({ data: [], error: null }),
 
       supabase.from('payments')
@@ -393,9 +339,9 @@ async function loadBookings() {
 
     const { data: seats, error: seatsError } = seatIds.length
       ? await supabase
-          .from('seats')
-          .select('id, row_label, seat_number')
-          .in('id', seatIds)
+        .from('seats')
+        .select('id, row_label, seat_number')
+        .in('id', seatIds)
       : { data: [], error: null }
 
     if (seatsError) throw seatsError
@@ -477,9 +423,16 @@ onMounted(loadBookings)
 </script>
 
 <style scoped>
-.booking-page { max-width: 960px; margin: 0 auto; }
+.booking-page {
+  max-width: 960px;
+  margin: 0 auto;
+}
 
-.booking-list { position: relative; display: grid; gap: 16px; }
+.booking-list {
+  position: relative;
+  display: grid;
+  gap: 16px;
+}
 
 .booking-card {
   display: grid;
@@ -491,9 +444,19 @@ onMounted(loadBookings)
   box-shadow: var(--shadow-sm);
   transition: box-shadow var(--t-base) var(--ease), border-color var(--t-base);
 }
-.booking-card:hover { box-shadow: var(--shadow-md); border-color: var(--border-strong); }
 
-.booking-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.booking-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.booking-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
 
 .booking-reference {
   display: inline-flex;
@@ -506,19 +469,70 @@ onMounted(loadBookings)
   word-break: break-all;
 }
 
-.booking-content { display: flex; gap: 20px; min-width: 0; }
+.booking-content {
+  display: flex;
+  gap: 20px;
+  min-width: 0;
+}
 
-.poster { width: 96px; aspect-ratio: 2 / 3; flex-shrink: 0; object-fit: cover; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
-.poster-placeholder { display: grid; place-items: center; color: var(--azure); background: var(--violet); }
-.poster-placeholder .material-symbols-rounded { font-size: 32px; }
+.poster {
+  width: 96px;
+  aspect-ratio: 2 / 3;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
 
-.booking-info { display: grid; align-content: start; gap: 12px; min-width: 0; flex: 1; }
-.booking-info h2 { overflow-wrap: anywhere; }
+.poster-placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--azure);
+  background: var(--violet);
+}
 
-.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin: 0; }
-.facts dt { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--text-2); }
-.facts dd { margin: 2px 0 0; font-size: 0.92rem; font-weight: 500; overflow-wrap: anywhere; }
-.facts .total { color: var(--azure); font-weight: 700; }
+.poster-placeholder .material-symbols-rounded {
+  font-size: 32px;
+}
+
+.booking-info {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.booking-info h2 {
+  overflow-wrap: anywhere;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+  margin: 0;
+}
+
+.facts dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--text-2);
+}
+
+.facts dd {
+  margin: 2px 0 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.facts .total {
+  color: var(--azure);
+  font-weight: 700;
+}
 
 .booking-footer {
   display: flex;
@@ -530,7 +544,9 @@ onMounted(loadBookings)
   border-top: 1px solid var(--border);
 }
 
-.payment-status, .pending-note, .rejected-note {
+.payment-status,
+.pending-note,
+.rejected-note {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -539,8 +555,15 @@ onMounted(loadBookings)
   text-transform: capitalize;
 }
 
-.pending-note { text-transform: none; color: var(--warning); }
-.rejected-note { text-transform: none; color: var(--danger, #dc2626); }
+.pending-note {
+  text-transform: none;
+  color: var(--warning);
+}
+
+.rejected-note {
+  text-transform: none;
+  color: var(--danger, #dc2626);
+}
 
 .refund-info {
   display: grid;
@@ -566,19 +589,51 @@ onMounted(loadBookings)
   font-size: 0.85rem;
 }
 
-.refund-status { text-transform: capitalize; color: var(--azure); }
-.refund-note { margin: 0; font-size: 0.82rem; color: var(--text-2); }
+.refund-status {
+  text-transform: capitalize;
+  color: var(--azure);
+}
 
-.card-skeleton { height: 230px; border-radius: var(--radius-lg); }
+.refund-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-2);
+}
 
-.spinning { animation: spin 0.9s linear infinite; }
+.card-skeleton {
+  height: 230px;
+  border-radius: var(--radius-lg);
+}
+
+.spinning {
+  animation: spin 0.9s linear infinite;
+}
 
 @media (max-width: 560px) {
-  .booking-card { padding: 16px; }
-  .booking-content { gap: 14px; }
-  .poster { width: 76px; }
-  .facts { grid-template-columns: 1fr; gap: 8px; }
-  .booking-footer { flex-direction: column; align-items: stretch; }
-  .booking-footer .btn-primary { width: 100%; }
+  .booking-card {
+    padding: 16px;
+  }
+
+  .booking-content {
+    gap: 14px;
+  }
+
+  .poster {
+    width: 76px;
+  }
+
+  .facts {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .booking-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .booking-footer .btn-primary {
+    width: 100%;
+  }
 }
 </style>

@@ -7,12 +7,7 @@
         <p class="subtitle">Review refund requests and manage ABA refund processing.</p>
       </div>
 
-      <button
-        type="button"
-        class="btn-glass"
-        :disabled="loading"
-        @click="loadRefunds"
-      >
+      <button type="button" class="btn-glass" :disabled="loading" @click="loadRefunds">
         <span class="material-symbols-rounded" :class="{ spinning: loading }">
           refresh
         </span>
@@ -69,24 +64,14 @@
       </div>
 
       <div class="filters" role="tablist" aria-label="Filter refunds">
-        <button
-          v-for="filter in filters"
-          :key="filter.value"
-          type="button"
-          role="tab"
-          :aria-selected="activeFilter === filter.value"
-          :class="{ active: activeFilter === filter.value }"
-          @click="activeFilter = filter.value"
-        >
+        <button v-for="filter in filters" :key="filter.value" type="button" role="tab"
+          :aria-selected="activeFilter === filter.value" :class="{ active: activeFilter === filter.value }"
+          @click="activeFilter = filter.value">
           {{ filter.label }}
         </button>
       </div>
 
-      <div
-        v-if="loading && refunds.length === 0"
-        class="skeleton-stack"
-        aria-busy="true"
-      >
+      <div v-if="loading && refunds.length === 0" class="skeleton-stack" aria-busy="true">
         <div v-for="n in 4" :key="n" class="skeleton row-skeleton"></div>
       </div>
 
@@ -94,11 +79,7 @@
         <span class="material-symbols-rounded">error</span>
         <div>
           {{ errorMessage }}
-          <button
-            type="button"
-            class="btn-secondary btn-sm retry"
-            @click="loadRefunds"
-          >
+          <button type="button" class="btn-secondary btn-sm retry" @click="loadRefunds">
             Try again
           </button>
         </div>
@@ -161,11 +142,7 @@
               </td>
 
               <td>
-                <button
-                  type="button"
-                  class="btn-glass btn-sm"
-                  @click="openRefund(refund)"
-                >
+                <button type="button" class="btn-glass btn-sm" @click="openRefund(refund)">
                   <span class="material-symbols-rounded icon-sm">fact_check</span>
                   Review
                 </button>
@@ -179,29 +156,15 @@
     <!-- Refund review modal -->
     <Teleport to="body">
       <Transition name="modal">
-        <div
-          v-if="selectedRefund"
-          class="modal-backdrop"
-          @click.self="closeRefund"
-        >
-          <section
-            class="modal review-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Refund review"
-          >
+        <div v-if="selectedRefund" class="modal-backdrop" @click.self="closeRefund">
+          <section class="modal review-modal" role="dialog" aria-modal="true" aria-label="Refund review">
             <header class="modal-header">
               <div>
                 <span class="eyebrow">Refund review</span>
                 <h2>Refund details</h2>
               </div>
 
-              <button
-                type="button"
-                class="icon-btn"
-                aria-label="Close review"
-                @click="closeRefund"
-              >
+              <button type="button" class="icon-btn" aria-label="Close review" @click="closeRefund">
                 <span class="material-symbols-rounded">close</span>
               </button>
             </header>
@@ -291,13 +254,7 @@
                 {{ proofError }}
               </div>
 
-              <a
-                v-else-if="proofUrl"
-                :href="proofUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="proof-link"
-              >
+              <a v-else-if="proofUrl" :href="proofUrl" target="_blank" rel="noopener noreferrer" class="proof-link">
                 <img :src="proofUrl" alt="Original customer payment proof" />
                 <span>
                   Open full image
@@ -325,10 +282,7 @@
             </div>
 
             <!-- Pending review -->
-            <div
-              v-if="selectedRefund.status === 'pending_review'"
-              class="action-section"
-            >
+            <div v-if="selectedRefund.status === 'pending_review'" class="action-section">
               <div class="alert info">
                 <span class="material-symbols-rounded">info</span>
                 <div>
@@ -343,19 +297,12 @@
                   Admin note
                   <span v-if="decision === 'reject'">(required for rejection)</span>
                 </label>
-                <textarea
-                  id="refund-note"
-                  v-model="adminNote"
-                  rows="3"
-                  placeholder="Enter a review note or rejection reason..."
-                ></textarea>
+                <textarea id="refund-note" v-model="adminNote" rows="3"
+                  placeholder="Enter a review note or rejection reason..."></textarea>
               </div>
 
               <label class="verification-check">
-                <input
-                  v-model="originalPaymentVerified"
-                  type="checkbox"
-                />
+                <input v-model="originalPaymentVerified" type="checkbox" />
                 <span>
                   I independently verified the original ABA payment against
                   the actual bank transaction.
@@ -368,22 +315,13 @@
               </div>
 
               <div class="decision-buttons">
-                <button
-                  type="button"
-                  class="btn-danger"
-                  :disabled="processing"
-                  @click="rejectRefund"
-                >
+                <button type="button" class="btn-danger" :disabled="processing" @click="rejectRefund">
                   <span class="material-symbols-rounded icon-sm">close</span>
                   Reject refund
                 </button>
 
-                <button
-                  type="button"
-                  class="btn-primary"
-                  :disabled="processing || !originalPaymentVerified"
-                  @click="approveRefund"
-                >
+                <button type="button" class="btn-primary" :disabled="processing || !originalPaymentVerified"
+                  @click="approveRefund">
                   <span class="material-symbols-rounded icon-sm">check</span>
                   {{ processing ? 'Processing...' : 'Approve refund' }}
                 </button>
@@ -391,10 +329,7 @@
             </div>
 
             <!-- Approved -->
-            <div
-              v-else-if="selectedRefund.status === 'approved'"
-              class="action-section"
-            >
+            <div v-else-if="selectedRefund.status === 'approved'" class="action-section">
               <div class="alert info">
                 <span class="material-symbols-rounded">info</span>
                 <div>
@@ -407,22 +342,14 @@
                 {{ actionError }}
               </div>
 
-              <button
-                type="button"
-                class="btn-primary full-button"
-                :disabled="processing"
-                @click="startProcessing"
-              >
+              <button type="button" class="btn-primary full-button" :disabled="processing" @click="startProcessing">
                 <span class="material-symbols-rounded icon-sm">sync</span>
                 {{ processing ? 'Starting...' : 'Start ABA processing' }}
               </button>
             </div>
 
             <!-- Processing -->
-            <div
-              v-else-if="selectedRefund.status === 'processing'"
-              class="action-section"
-            >
+            <div v-else-if="selectedRefund.status === 'processing'" class="action-section">
               <div class="alert warning">
                 <span class="material-symbols-rounded">warning</span>
                 <div>
@@ -433,35 +360,23 @@
 
               <div class="field">
                 <label for="aba-reference">ABA refund transaction reference</label>
-                <input
-                  id="aba-reference"
-                  v-model="refundTransactionReference"
-                  type="text"
-                  maxlength="150"
-                  placeholder="Enter the actual ABA refund transaction reference"
-                />
+                <input id="aba-reference" v-model="refundTransactionReference" type="text" maxlength="150"
+                  placeholder="Enter the actual ABA refund transaction reference" />
               </div>
 
               <div v-if="actionError" class="alert error" role="alert">
                 {{ actionError }}
               </div>
 
-              <button
-                type="button"
-                class="btn-primary full-button"
-                :disabled="processing || !refundTransactionReference.trim()"
-                @click="completeRefund"
-              >
+              <button type="button" class="btn-primary full-button"
+                :disabled="processing || !refundTransactionReference.trim()" @click="completeRefund">
                 <span class="material-symbols-rounded icon-sm">check_circle</span>
                 {{ processing ? 'Saving...' : 'Confirm actual refund completed' }}
               </button>
             </div>
 
             <!-- Final statuses -->
-            <div
-              v-else
-              class="alert info processed-message"
-            >
+            <div v-else class="alert info processed-message">
               <span class="material-symbols-rounded">info</span>
               <div>
                 This refund has already been marked as
@@ -600,16 +515,16 @@ async function loadRefunds() {
       await Promise.all([
         customerIds.length
           ? supabase
-              .from('profiles')
-              .select('id, full_name, phone')
-              .in('id', customerIds)
+            .from('profiles')
+            .select('id, full_name, phone')
+            .in('id', customerIds)
           : Promise.resolve({ data: [], error: null }),
 
         showtimeIds.length
           ? supabase
-              .from('showtimes')
-              .select('id, movie_id, starts_at')
-              .in('id', showtimeIds)
+            .from('showtimes')
+            .select('id, movie_id, starts_at')
+            .in('id', showtimeIds)
           : Promise.resolve({ data: [], error: null }),
 
         supabase
@@ -628,9 +543,9 @@ async function loadRefunds() {
     const [movieResult, seatResult] = await Promise.all([
       movieIds.length
         ? supabase
-            .from('movies')
-            .select('id, title')
-            .in('id', movieIds)
+          .from('movies')
+          .select('id, title')
+          .in('id', movieIds)
         : Promise.resolve({ data: [], error: null }),
 
       (() => {
@@ -640,9 +555,9 @@ async function loadRefunds() {
 
         return seatIds.length
           ? supabase
-              .from('seats')
-              .select('id, row_label, seat_number')
-              .in('id', seatIds)
+            .from('seats')
+            .select('id, row_label, seat_number')
+            .in('id', seatIds)
           : Promise.resolve({ data: [], error: null })
       })()
     ])
@@ -917,11 +832,11 @@ onMounted(loadRefunds)
   box-shadow: var(--shadow-sm);
 }
 
-.stat-card > div {
+.stat-card>div {
   display: grid;
 }
 
-.stat-card > div span {
+.stat-card>div span {
   font-size: 0.82rem;
   color: var(--text-2);
 }
@@ -1105,7 +1020,7 @@ td small {
   border-radius: var(--radius-md);
 }
 
-.proof-link > span {
+.proof-link>span {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -1232,7 +1147,7 @@ td small {
     grid-template-columns: 1fr;
   }
 
-  .decision-buttons > * {
+  .decision-buttons>* {
     flex: 1 1 100%;
   }
 }

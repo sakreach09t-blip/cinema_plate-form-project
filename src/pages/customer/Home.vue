@@ -168,15 +168,9 @@ onMounted(fetchMovies)
 
       <div class="hero-art" aria-hidden="true">
         <div class="hero-poster">
-          <img
-            v-if="(featuredMovie?.poster_url || featuredMovie?.title === 'The Last Journey') && !heroPosterFailed"
-            :src="featuredMovie.poster_url || lastJourneyPosterUrl"
-            alt=""
-            class="img-fade"
-            :class="{ loaded: heroPosterLoaded }"
-            @load="heroPosterLoaded = true"
-            @error="heroPosterFailed = true"
-          />
+          <img v-if="(featuredMovie?.poster_url || featuredMovie?.title === 'The Last Journey') && !heroPosterFailed"
+            :src="featuredMovie.poster_url || lastJourneyPosterUrl" alt="" class="img-fade"
+            :class="{ loaded: heroPosterLoaded }" @load="heroPosterLoaded = true" @error="heroPosterFailed = true" />
           <span v-else class="material-symbols-rounded">movie_filter</span>
         </div>
       </div>
@@ -208,15 +202,8 @@ onMounted(fetchMovies)
       </div>
 
       <div v-else class="movie-grid">
-        <MovieCard
-          v-for="(movie, i) in movies"
-          :key="movie.id"
-          :movie="movie"
-          :index="i"
-          :favorite="favorites.includes(movie.id)"
-          @select="selectedMovie = $event"
-          @toggle-favorite="toggleFavorite"
-        />
+        <MovieCard v-for="(movie, i) in movies" :key="movie.id" :movie="movie" :index="i"
+          :favorite="favorites.includes(movie.id)" @select="selectedMovie = $event" @toggle-favorite="toggleFavorite" />
       </div>
     </section>
 
@@ -227,7 +214,8 @@ onMounted(fetchMovies)
     <section class="movie-section" aria-labelledby="coming-soon-title">
       <div class="section-heading">
         <h2 id="coming-soon-title">Coming Soon</h2>
-        <span class="count">{{ comingSoonMovies.length }} {{ comingSoonMovies.length === 1 ? 'movie' : 'movies' }}</span>
+        <span class="count">{{ comingSoonMovies.length }} {{ comingSoonMovies.length === 1 ? 'movie' : 'movies'
+          }}</span>
       </div>
 
       <div v-if="loading" class="movie-grid" aria-busy="true">
@@ -245,14 +233,8 @@ onMounted(fetchMovies)
       </div>
 
       <div v-else class="movie-grid">
-        <MovieCard
-          v-for="(movie, i) in comingSoonMovies"
-          :key="movie.id"
-          :movie="movie"
-          :index="i"
-          :show-favorite="false"
-          @select="selectedMovie = $event"
-        />
+        <MovieCard v-for="(movie, i) in comingSoonMovies" :key="movie.id" :movie="movie" :index="i"
+          :show-favorite="false" @select="selectedMovie = $event" />
       </div>
     </section>
 
@@ -261,7 +243,10 @@ onMounted(fetchMovies)
 </template>
 
 <style scoped>
-.home-page { display: grid; gap: 48px; }
+.home-page {
+  display: grid;
+  gap: 48px;
+}
 
 /* ---------- Hero ---------- */
 .hero {
@@ -276,8 +261,17 @@ onMounted(fetchMovies)
   overflow: hidden;
 }
 
-.hero-content { display: grid; gap: 16px; justify-items: start; min-width: 0; }
-.hero-content h1 { font-size: clamp(1.8rem, 1.2rem + 2.6vw, 3rem); overflow-wrap: anywhere; }
+.hero-content {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  min-width: 0;
+}
+
+.hero-content h1 {
+  font-size: clamp(1.8rem, 1.2rem + 2.6vw, 3rem);
+  overflow-wrap: anywhere;
+}
 
 .hero-description {
   max-width: 56ch;
@@ -289,11 +283,32 @@ onMounted(fetchMovies)
   overflow: hidden;
 }
 
-.hero-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
-.meta { display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem; color: var(--text-2); }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.hero-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
 
-.hero-art { display: grid; place-items: center; }
+.meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--text-2);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.hero-art {
+  display: grid;
+  place-items: center;
+}
 
 .hero-poster {
   display: grid;
@@ -308,31 +323,90 @@ onMounted(fetchMovies)
   overflow: hidden;
   transition: transform var(--t-slow) var(--ease);
 }
-.hero:hover .hero-poster { transform: rotate(0deg) scale(1.02); }
-.hero-poster img { width: 100%; height: 100%; object-fit: cover; }
-.hero-poster .material-symbols-rounded { font-size: 72px; }
+
+.hero:hover .hero-poster {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.hero-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-poster .material-symbols-rounded {
+  font-size: 72px;
+}
 
 /* ---------- Sections ---------- */
-.section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
-.count { font-size: 0.85rem; font-weight: 500; color: var(--text-2); }
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
 
-.movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 24px; }
+.count {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-2);
+}
 
-.card-skeleton { aspect-ratio: 2 / 3.7; border-radius: var(--radius-lg); }
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 24px;
+}
 
-.line { height: 16px; width: 100%; }
-.line.sm { width: 120px; height: 12px; }
-.line.xl { height: 44px; width: 70%; }
-.line.btn { height: 44px; width: 160px; border-radius: var(--radius-pill); }
+.card-skeleton {
+  aspect-ratio: 2 / 3.7;
+  border-radius: var(--radius-lg);
+}
+
+.line {
+  height: 16px;
+  width: 100%;
+}
+
+.line.sm {
+  width: 120px;
+  height: 12px;
+}
+
+.line.xl {
+  height: 44px;
+  width: 70%;
+}
+
+.line.btn {
+  height: 44px;
+  width: 160px;
+  border-radius: var(--radius-pill);
+}
 
 @media (max-width: 860px) {
-  .hero { grid-template-columns: 1fr; }
-  .hero-art { display: none; }
-  .home-page { gap: 36px; }
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-art {
+    display: none;
+  }
+
+  .home-page {
+    gap: 36px;
+  }
 }
 
 @media (max-width: 520px) {
-  .movie-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  .hero-actions > * { flex: 1 1 100%; }
+  .movie-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .hero-actions>* {
+    flex: 1 1 100%;
+  }
 }
 </style>

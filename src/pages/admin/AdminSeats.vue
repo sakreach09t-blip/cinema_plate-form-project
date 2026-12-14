@@ -67,7 +67,8 @@
           </div>
           <div class="field">
             <label for="seatNumber">Seat Number</label>
-            <input id="seatNumber" v-model="seatNumber" type="number" min="1" step="1" placeholder="Example: 1" required />
+            <input id="seatNumber" v-model="seatNumber" type="number" min="1" step="1" placeholder="Example: 1"
+              required />
           </div>
           <button type="submit" class="btn-primary" :disabled="saving">
             <span class="material-symbols-rounded icon-sm">add</span>
@@ -84,11 +85,13 @@
         <form class="seat-form" @submit.prevent="removeSeatByPosition">
           <div class="field">
             <label for="removeRowLabel">Row Label</label>
-            <input id="removeRowLabel" v-model="removeRowLabel" type="text" placeholder="Example: A" maxlength="3" required />
+            <input id="removeRowLabel" v-model="removeRowLabel" type="text" placeholder="Example: A" maxlength="3"
+              required />
           </div>
           <div class="field">
             <label for="removeSeatNumber">Seat Number</label>
-            <input id="removeSeatNumber" v-model="removeSeatNumber" type="number" min="1" step="1" placeholder="Example: 1" required />
+            <input id="removeSeatNumber" v-model="removeSeatNumber" type="number" min="1" step="1"
+              placeholder="Example: 1" required />
           </div>
           <button type="submit" class="btn-danger">
             <span class="material-symbols-rounded icon-sm">delete</span>
@@ -122,16 +125,11 @@
           <div v-for="row in seatRows" :key="row.label" class="seat-row">
             <span class="row-label">{{ row.label }}</span>
             <div class="seat-list">
-              <button
-                v-for="seat in row.seats"
-                :key="seat.id"
-                type="button"
-                class="seat"
+              <button v-for="seat in row.seats" :key="seat.id" type="button" class="seat"
                 :class="seat.is_active ? 'seat-active' : 'seat-inactive'"
                 :title="`Seat ${seat.row_label}${seat.seat_number} - ${seat.is_active ? 'Active' : 'Inactive'}`"
                 :aria-label="`Seat ${seat.row_label}${seat.seat_number}, ${seat.is_active ? 'active' : 'inactive'}`"
-                @click="toggleSeatStatus(seat)"
-              >
+                @click="toggleSeatStatus(seat)">
                 {{ seat.seat_number }}
               </button>
             </div>
@@ -452,34 +450,133 @@ onMounted(loadHalls)
 </script>
 
 <style scoped>
-.admin-seats { display: grid; gap: 16px; }
+.admin-seats {
+  display: grid;
+  gap: 16px;
+}
 
-.panel { display: grid; gap: 16px; padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); min-width: 0; }
-.section-heading p { font-size: 0.86rem; color: var(--text-2); }
+.panel {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
 
-.hall-selector { grid-template-columns: minmax(220px, 360px) 1fr; align-items: end; }
-.managing { display: flex; align-items: center; gap: 6px; padding-bottom: 12px; color: var(--text-2); }
-.managing strong { color: var(--text); }
+.section-heading p {
+  font-size: 0.86rem;
+  color: var(--text-2);
+}
 
-.stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.stat-card { display: grid; gap: 2px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
-.stat-card span { font-size: 0.82rem; color: var(--text-2); }
-.stat-card strong { font-size: 1.8rem; letter-spacing: -0.02em; }
-.active-number { color: var(--success); }
-.inactive-number { color: var(--danger); }
+.hall-selector {
+  grid-template-columns: minmax(220px, 360px) 1fr;
+  align-items: end;
+}
 
-.seat-forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.seat-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: end; }
-.seat-form button { grid-column: 1 / -1; }
+.managing {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 12px;
+  color: var(--text-2);
+}
 
-.legend { display: flex; gap: 20px; font-size: 0.84rem; color: var(--text-2); }
-.legend span { display: inline-flex; align-items: center; gap: 8px; }
-.legend-box { width: 16px; height: 16px; border-radius: 5px; }
-.legend-box.available { background: var(--azure); }
-.legend-box.unavailable { background: #fff; border: 2px dashed var(--border-strong); }
+.managing strong {
+  color: var(--text);
+}
 
-.seat-scroll { overflow-x: auto; padding-bottom: 8px; -webkit-overflow-scrolling: touch; }
-.seat-scroll > * { min-width: max-content; margin-inline: auto; }
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  display: grid;
+  gap: 2px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-card span {
+  font-size: 0.82rem;
+  color: var(--text-2);
+}
+
+.stat-card strong {
+  font-size: 1.8rem;
+  letter-spacing: -0.02em;
+}
+
+.active-number {
+  color: var(--success);
+}
+
+.inactive-number {
+  color: var(--danger);
+}
+
+.seat-forms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.seat-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: end;
+}
+
+.seat-form button {
+  grid-column: 1 / -1;
+}
+
+.legend {
+  display: flex;
+  gap: 20px;
+  font-size: 0.84rem;
+  color: var(--text-2);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-box {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+}
+
+.legend-box.available {
+  background: var(--azure);
+}
+
+.legend-box.unavailable {
+  background: #fff;
+  border: 2px dashed var(--border-strong);
+}
+
+.seat-scroll {
+  overflow-x: auto;
+  padding-bottom: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.seat-scroll>* {
+  min-width: max-content;
+  margin-inline: auto;
+}
 
 .screen {
   width: min(70%, 520px);
@@ -496,10 +593,30 @@ onMounted(loadHalls)
   border-radius: 50% 50% 0 0 / 14px 14px 0 0;
 }
 
-.seat-layout { display: grid; gap: 8px; justify-content: center; }
-.seat-row { display: flex; align-items: center; gap: 12px; }
-.row-label { width: 22px; text-align: center; font-size: 0.8rem; font-weight: 600; color: var(--text-2); }
-.seat-list { display: flex; gap: 6px; }
+.seat-layout {
+  display: grid;
+  gap: 8px;
+  justify-content: center;
+}
+
+.seat-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.row-label {
+  width: 22px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.seat-list {
+  display: flex;
+  gap: 6px;
+}
 
 .seat {
   display: grid;
@@ -512,23 +629,71 @@ onMounted(loadHalls)
   border: 2px solid transparent;
   transition: transform var(--t-fast) var(--ease), background var(--t-base), border-color var(--t-base);
 }
-.seat:hover { transform: translateY(-2px); }
-.seat:active { transform: scale(0.92); }
-.seat-active { color: #fff; background: var(--azure); }
-.seat-inactive { color: var(--text-3); background: #fff; border-color: var(--border-strong); border-style: dashed; }
 
-.layout-note { display: flex; align-items: flex-start; gap: 6px; font-size: 0.82rem; color: var(--text-2); }
-.layout-skeleton { height: 240px; border-radius: var(--radius-lg); }
-.spinning { animation: spin 0.9s linear infinite; }
+.seat:hover {
+  transform: translateY(-2px);
+}
+
+.seat:active {
+  transform: scale(0.92);
+}
+
+.seat-active {
+  color: #fff;
+  background: var(--azure);
+}
+
+.seat-inactive {
+  color: var(--text-3);
+  background: #fff;
+  border-color: var(--border-strong);
+  border-style: dashed;
+}
+
+.layout-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--text-2);
+}
+
+.layout-skeleton {
+  height: 240px;
+  border-radius: var(--radius-lg);
+}
+
+.spinning {
+  animation: spin 0.9s linear infinite;
+}
 
 @media (max-width: 900px) {
-  .seat-forms { grid-template-columns: 1fr; }
-  .hall-selector { grid-template-columns: 1fr; }
-  .managing { padding-bottom: 0; }
+  .seat-forms {
+    grid-template-columns: 1fr;
+  }
+
+  .hall-selector {
+    grid-template-columns: 1fr;
+  }
+
+  .managing {
+    padding-bottom: 0;
+  }
 }
+
 @media (max-width: 560px) {
-  .panel { padding: 18px 16px; }
-  .stats-grid { grid-template-columns: 1fr; gap: 10px; }
-  .seat { width: 36px; height: 36px; }
+  .panel {
+    padding: 18px 16px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .seat {
+    width: 36px;
+    height: 36px;
+  }
 }
 </style>

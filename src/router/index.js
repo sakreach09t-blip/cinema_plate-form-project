@@ -6,6 +6,7 @@ import AdminLayout from '../components/AdminLayout.vue'
 
 const Home = () => import('../pages/customer/Home.vue')
 const Login = () => import('../pages/customer/Login.vue')
+const Register = () => import('../pages/customer/Register.vue')
 const CustomerTicket = () => import('../pages/customer/CustomerTicket.vue')
 const BookingHistory = () => import('../pages/customer/BookingHistory.vue')
 const Movies = () => import('../pages/customer/Movies.vue')
@@ -51,6 +52,11 @@ const routes = [
     path: '/login',
     name: 'Login',
     component: Login
+  },
+  {
+    path: '/register',
+    name: 'Register',
+    component: Register
   },
   {
     path: '/admin',
@@ -121,7 +127,7 @@ router.beforeEach(async (to) => {
   }
 
   // Logged-in user visiting login page
-  if (to.name === 'Login') {
+  if (to.name === 'Login' || to.name === 'Register') {
     if (profile?.role === 'admin') {
       return { name: 'AdminDashboard' }
     }

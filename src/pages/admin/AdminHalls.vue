@@ -33,12 +33,14 @@
         <form @submit.prevent="saveHall">
           <div class="field">
             <label for="hallName">Hall Name</label>
-            <input id="hallName" v-model="hallName" type="text" placeholder="Example: Hall 2" maxlength="100" required />
+            <input id="hallName" v-model="hallName" type="text" placeholder="Example: Hall 2" maxlength="100"
+              required />
           </div>
 
           <div class="field">
             <label for="hallDescription">Description</label>
-            <textarea id="hallDescription" v-model="hallDescription" placeholder="Describe this cinema hall..." rows="3"></textarea>
+            <textarea id="hallDescription" v-model="hallDescription" placeholder="Describe this cinema hall..."
+              rows="3"></textarea>
           </div>
 
           <div class="form-actions">
@@ -91,13 +93,10 @@
                       <span class="material-symbols-rounded icon-sm">edit</span>
                       Edit
                     </button>
-                    <button
-                      type="button"
-                      class="btn-sm"
-                      :class="hall.is_active ? 'btn-danger' : 'btn-primary'"
-                      @click="toggleHallStatus(hall)"
-                    >
-                      <span class="material-symbols-rounded icon-sm">{{ hall.is_active ? 'block' : 'check_circle' }}</span>
+                    <button type="button" class="btn-sm" :class="hall.is_active ? 'btn-danger' : 'btn-primary'"
+                      @click="toggleHallStatus(hall)">
+                      <span class="material-symbols-rounded icon-sm">{{ hall.is_active ? 'block' : 'check_circle'
+                        }}</span>
                       {{ hall.is_active ? 'Deactivate' : 'Activate' }}
                     </button>
                   </div>
@@ -252,24 +251,89 @@ onMounted(loadHalls)
 </script>
 
 <style scoped>
-.admin-halls { display: grid; gap: 16px; }
-.layout { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.admin-halls {
+  display: grid;
+  gap: 16px;
+}
 
-.panel { display: grid; gap: 18px; padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); min-width: 0; }
-.section-heading p { font-size: 0.86rem; color: var(--text-2); }
+.layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
 
-form { display: grid; gap: 16px; }
-.form-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.panel {
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
 
-.hall-name { font-weight: 600; }
-.muted { color: var(--text-2); }
-.table-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.table-wrap table { min-width: 560px; }
+.section-heading p {
+  font-size: 0.86rem;
+  color: var(--text-2);
+}
 
-.skeleton-stack { display: grid; gap: 10px; }
-.row-skeleton { height: 56px; }
-.spinning { animation: spin 0.9s linear infinite; }
+form {
+  display: grid;
+  gap: 16px;
+}
 
-@media (max-width: 1100px) { .layout { grid-template-columns: 1fr; } }
-@media (max-width: 560px) { .panel { padding: 18px 16px; } .form-actions > * { flex: 1 1 100%; } }
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hall-name {
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--text-2);
+}
+
+.table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.table-wrap table {
+  min-width: 560px;
+}
+
+.skeleton-stack {
+  display: grid;
+  gap: 10px;
+}
+
+.row-skeleton {
+  height: 56px;
+}
+
+.spinning {
+  animation: spin 0.9s linear infinite;
+}
+
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .panel {
+    padding: 18px 16px;
+  }
+
+  .form-actions>* {
+    flex: 1 1 100%;
+  }
+}
 </style>

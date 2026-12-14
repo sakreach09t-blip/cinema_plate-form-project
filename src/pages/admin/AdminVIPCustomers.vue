@@ -1,4 +1,3 @@
-
 <template>
   <div class="vip-customers-page">
     <!-- Page Header -->
@@ -38,12 +37,7 @@
           <p>Search and view VIP customer information.</p>
         </div>
 
-        <button
-          type="button"
-          class="btn-glass"
-          :disabled="isLoading"
-          @click="loadCustomers"
-        >
+        <button type="button" class="btn-glass" :disabled="isLoading" @click="loadCustomers">
           <span class="material-symbols-rounded">refresh</span>
           {{ isLoading ? 'Loading...' : 'Refresh' }}
         </button>
@@ -52,12 +46,8 @@
       <!-- Search -->
       <div class="search-box">
         <span class="material-symbols-rounded">search</span>
-        <input
-          v-model="searchQuery"
-          type="search"
-          placeholder="Search name, email, or customer ID..."
-          aria-label="Search VIP customers"
-        />
+        <input v-model="searchQuery" type="search" placeholder="Search name, email, or customer ID..."
+          aria-label="Search VIP customers" />
       </div>
 
       <!-- Table -->
@@ -87,10 +77,7 @@
           </thead>
 
           <tbody v-if="filteredCustomers.length">
-            <tr
-              v-for="customer in filteredCustomers"
-              :key="customer.id"
-            >
+            <tr v-for="customer in filteredCustomers" :key="customer.id">
               <td>
                 <div class="customer-info">
                   <strong>{{ customer.name }}</strong>
@@ -101,10 +88,7 @@
               <td class="customer-id">{{ customer.id }}</td>
 
               <td>
-                <span
-                  class="membership-badge"
-                  :class="`status-${customer.status.toLowerCase()}`"
-                >
+                <span class="membership-badge" :class="`status-${customer.status.toLowerCase()}`">
                   {{ customer.status }}
                 </span>
               </td>
@@ -116,10 +100,7 @@
         </table>
 
         <!-- Empty State -->
-        <div
-          v-if="!isLoading && !loadError && !filteredCustomers.length"
-          class="empty-state"
-        >
+        <div v-if="!isLoading && !loadError && !filteredCustomers.length" class="empty-state">
           <span class="material-symbols-rounded">
             workspace_premium
           </span>
@@ -257,7 +238,7 @@ onMounted(loadCustomers)
   font-weight: 700;
 }
 
-.summary-card > div:last-child > span:last-child {
+.summary-card>div:last-child>span:last-child {
   color: var(--text-3);
   font-size: 0.76rem;
 }
@@ -291,7 +272,7 @@ onMounted(loadCustomers)
   border-radius: var(--radius-lg);
 }
 
-.search-box > span {
+.search-box>span {
   color: var(--text-3);
 }
 
@@ -387,7 +368,7 @@ td {
   text-align: center;
 }
 
-.empty-state > span {
+.empty-state>span {
   color: var(--text-3);
   font-size: 42px;
 }
