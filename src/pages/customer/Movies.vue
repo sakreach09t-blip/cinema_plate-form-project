@@ -101,6 +101,14 @@ const filteredMovies = computed(() => {
   })
 })
 
+const nowShowingMovies = computed(() =>
+  filteredMovies.value.filter(movie => movie.status === 'now_showing')
+)
+
+const comingSoonMovies = computed(() =>
+  filteredMovies.value.filter(movie => movie.status === 'coming_soon')
+)
+
 function clearFilters() {
   statusFilter.value = 'all'
   updateQuery('')
@@ -180,18 +188,53 @@ onMounted(fetchMovies)
         Showing {{ filteredMovies.length }} {{ filteredMovies.length === 1 ? 'movie' : 'movies' }}
       </p>
 
-      <TransitionGroup name="cards" tag="div" class="movie-grid">
-        <MovieCard
-          v-for="(movie, i) in filteredMovies"
-          :key="movie.id"
-          :movie="movie"
-          :index="i"
-          :show-favorite="movie.status === 'now_showing'"
-          :favorite="favorites.includes(movie.id)"
-          @select="selectedMovie = $event"
-          @toggle-favorite="toggleFavorite"
-        />
-      </TransitionGroup>
+      <section
+        v-if="nowShowingMovies.length"
+        class="movie-section"
+        aria-labelledby="now-showing-title"
+      >
+        <div class="section-heading">
+          <h2 id="now-showing-title">Now Showing</h2>
+          <span class="count">{{ nowShowingMovies.length }} {{ nowShowingMovies.length === 1 ? 'movie' : 'movies' }}</span>
+        </div>
+
+        <TransitionGroup name="cards" tag="div" class="movie-grid">
+          <MovieCard
+            v-for="(movie, i) in nowShowingMovies"
+            :key="movie.id"
+            :movie="movie"
+            :index="i"
+            :show-favorite="true"
+            :favorite="favorites.includes(movie.id)"
+            @select="selectedMovie = $event"
+            @toggle-favorite="toggleFavorite"
+          />
+        </TransitionGroup>
+      </section>
+
+      <section
+        v-if="comingSoonMovies.length"
+        class="movie-section"
+        aria-labelledby="coming-soon-title"
+      >
+        <div class="section-heading">
+          <h2 id="coming-soon-title">Coming Soon</h2>
+          <span class="count">{{ comingSoonMovies.length }} {{ comingSoonMovies.length === 1 ? 'movie' : 'movies' }}</span>
+        </div>
+
+        <TransitionGroup name="cards" tag="div" class="movie-grid">
+          <MovieCard
+            v-for="(movie, i) in comingSoonMovies"
+            :key="movie.id"
+            :movie="movie"
+            :index="i"
+            :show-favorite="false"
+            :favorite="favorites.includes(movie.id)"
+            @select="selectedMovie = $event"
+            @toggle-favorite="toggleFavorite"
+          />
+        </TransitionGroup>
+      </section>
     </template>
 
     <MovieDetailsModal :movie="selectedMovie" @close="selectedMovie = null" />
@@ -240,6 +283,11 @@ onMounted(fetchMovies)
 .tab.active .tab-count { color: var(--azure); background: #fff; }
 
 .result-count { margin-bottom: 16px; font-size: 0.85rem; color: var(--text-2); }
+
+.movie-section { margin-top: 24px; }
+.section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.section-heading h2 { margin: 0; font-size: 1.2rem; }
+.count { font-size: 0.85rem; font-weight: 500; color: var(--text-2); }
 
 .movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 24px; }
 .card-skeleton { aspect-ratio: 2 / 3.7; border-radius: var(--radius-lg); }

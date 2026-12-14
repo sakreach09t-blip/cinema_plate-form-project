@@ -20,7 +20,8 @@ const navigation = [
       { label: 'Movies', icon: 'movie', path: '/admin/movies' },
       { label: 'Halls', icon: 'meeting_room', path: '/admin/halls' },
       { label: 'Seat Layouts', icon: 'event_seat', path: '/admin/seats' },
-      { label: 'Showtimes', icon: 'schedule', path: '/admin/showtimes' }
+      { label: 'Showtimes', icon: 'schedule', path: '/admin/showtimes' },
+      { label: 'VIP Member', icon: 'workspace_premium', path: '/admin/vip-customers' }
     ]
   },
   {

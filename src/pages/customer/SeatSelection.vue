@@ -420,6 +420,8 @@ async function loadShowtime() {
 // ==========================================
 
 async function loadSeats() {
+  console.log('[Seat Debug] Showtime ID:', showtimeId)
+
   const { data, error } = await supabase.rpc(
     'get_showtime_seat_availability',
     {
@@ -427,9 +429,25 @@ async function loadSeats() {
     }
   )
 
-  if (error) throw error
+  if (error) {
+    console.error('[Seat Debug] RPC error:', error)
+    throw error
+  }
+
+  console.log('[Seat Debug] Raw RPC response:')
+  console.table(data)
 
   seats.value = data || []
+
+  console.log('[Seat Debug] Vue seats:', seats.value.length)
+  console.log(
+    '[Seat Debug] Status counts:',
+    seats.value.reduce((counts, seat) => {
+      counts[seat.seat_status] =
+        (counts[seat.seat_status] || 0) + 1
+      return counts
+    }, {})
+  )
 }
 
 // ==========================================
@@ -813,11 +831,21 @@ function backToSeats() {
 // ==========================================
 
 async function refreshSeats() {
-  errorMessage.value = ''
-
   try {
+    errorMessage.value = ''
+    console.log('[Refresh] Before:', seats.value.length)
+
     await loadSeats()
+
+    console.log('[Refresh] After:', seats.value.length)
+    console.table(
+      seats.value.map(seat => ({
+        seat: `${seat.row_label}${seat.seat_number}`,
+        status: seat.seat_status
+      }))
+    )
   } catch (error) {
+    console.error('[Refresh] Failed:', error)
     errorMessage.value = error.message
   }
 }

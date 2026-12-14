@@ -553,7 +553,17 @@ async function loadRefunds() {
   try {
     const { data: refundRows, error: refundError } = await supabase
       .from('refunds')
-      .select('*')
+      .select(`
+        id,
+        booking_id,
+        payment_id,
+        refund_amount,
+        status,
+        admin_note,
+        refund_transaction_reference,
+        completed_at,
+        created_at
+      `)
       .order('created_at', { ascending: false })
 
     if (refundError) throw refundError
@@ -567,8 +577,14 @@ async function loadRefunds() {
     const paymentIds = unique(refundRows.map(r => r.payment_id))
 
     const [bookingResult, paymentResult] = await Promise.all([
-      supabase.from('bookings').select('*').in('id', bookingIds),
-      supabase.from('payments').select('*').in('id', paymentIds)
+      supabase
+        .from('bookings')
+        .select('id, booking_reference, customer_id, showtime_id, status')
+        .in('id', bookingIds),
+      supabase
+        .from('payments')
+        .select('id, payment_method, status, transaction_reference, amount, proof_image_url')
+        .in('id', paymentIds)
     ])
 
     if (bookingResult.error) throw bookingResult.error
@@ -583,14 +599,23 @@ async function loadRefunds() {
     const [profileResult, showtimeResult, bookingSeatResult] =
       await Promise.all([
         customerIds.length
-          ? supabase.from('profiles').select('*').in('id', customerIds)
+          ? supabase
+              .from('profiles')
+              .select('id, full_name, phone')
+              .in('id', customerIds)
           : Promise.resolve({ data: [], error: null }),
 
         showtimeIds.length
-          ? supabase.from('showtimes').select('*').in('id', showtimeIds)
+          ? supabase
+              .from('showtimes')
+              .select('id, movie_id, starts_at')
+              .in('id', showtimeIds)
           : Promise.resolve({ data: [], error: null }),
 
-        supabase.from('booking_seats').select('*').in('booking_id', bookingIds)
+        supabase
+          .from('booking_seats')
+          .select('booking_id, seat_id')
+          .in('booking_id', bookingIds)
       ])
 
     if (profileResult.error) throw profileResult.error
@@ -602,7 +627,10 @@ async function loadRefunds() {
 
     const [movieResult, seatResult] = await Promise.all([
       movieIds.length
-        ? supabase.from('movies').select('*').in('id', movieIds)
+        ? supabase
+            .from('movies')
+            .select('id, title')
+            .in('id', movieIds)
         : Promise.resolve({ data: [], error: null }),
 
       (() => {
@@ -611,7 +639,10 @@ async function loadRefunds() {
         )
 
         return seatIds.length
-          ? supabase.from('seats').select('*').in('id', seatIds)
+          ? supabase
+              .from('seats')
+              .select('id, row_label, seat_number')
+              .in('id', seatIds)
           : Promise.resolve({ data: [], error: null })
       })()
     ])

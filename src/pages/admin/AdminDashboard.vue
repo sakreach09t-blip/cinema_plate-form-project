@@ -16,7 +16,7 @@
     <!-- Loading -->
     <section v-if="loading" aria-busy="true">
       <div class="stats-grid">
-        <div v-for="n in 7" :key="n" class="skeleton stat-skeleton"></div>
+        <div v-for="n in 9" :key="n" class="skeleton stat-skeleton"></div>
       </div>
       <div class="skeleton table-skeleton"></div>
     </section>
@@ -88,6 +88,26 @@
             <h3>{{ stats.completedRefunds }}</h3>
             <span class="stat-description">Refunds marked completed</span>
           </article>
+
+          <!-- Total Customers -->
+          <article class="stat-card reveal" style="--i: 7">
+            <div class="stat-icon azure">
+              <span class="material-symbols-rounded">groups</span>
+            </div>
+            <p>Total Customers</p>
+            <h3>{{ stats.totalCustomers }}</h3>
+            <span class="stat-description">All registered customer accounts</span>
+          </article>
+
+          <!-- VIP Customers -->
+          <article class="stat-card reveal" style="--i: 8">
+            <div class="stat-icon violet">
+              <span class="material-symbols-rounded">workspace_premium</span>
+            </div>
+            <p>VIP Customers</p>
+            <h3>{{ stats.vipCustomers }}</h3>
+            <span class="stat-description">Customers with active VIP memberships</span>
+          </article>
         </div>
       </section>
 
@@ -122,6 +142,15 @@
             <div>
               <h3>Scan Tickets</h3>
               <p>Verify customer tickets at entry</p>
+            </div>
+            <span class="material-symbols-rounded arrow">arrow_forward</span>
+          </RouterLink>
+
+          <RouterLink to="/admin/vip-customers" class="action-card card-hover">
+            <span class="material-symbols-rounded lead">workspace_premium</span>
+            <div>
+              <h3>Manage VIP Customers</h3>
+              <p>View VIP customer names and unique identities</p>
             </div>
             <span class="material-symbols-rounded arrow">arrow_forward</span>
           </RouterLink>
@@ -174,7 +203,6 @@
 import { ref, onMounted } from 'vue'
 import { supabase } from '../../services/supabase'
 
-
 const loading = ref(true)
 const errorMessage = ref('')
 
@@ -185,7 +213,9 @@ const stats = ref({
   revenue: 0,
   totalMovies: 0,
   upcomingShowtimes: 0,
-  completedRefunds: 0
+  completedRefunds: 0,
+  totalCustomers: 0,
+  vipCustomers: 0
 })
 
 const recentBookings = ref([])
@@ -205,6 +235,8 @@ async function loadDashboard() {
       moviesResult,
       showtimesResult,
       refundsResult,
+      customersResult,
+      vipMembershipsResult,
       recentBookingsResult
     ] = await Promise.all([
       supabase
@@ -242,6 +274,19 @@ async function loadDashboard() {
         .eq('status', 'completed'),
 
       supabase
+        .from('profiles')
+        .select('id', { count: 'exact', head: true })
+        .eq('role', 'customer'),
+
+      // Currently active VIP memberships
+      supabase
+        .from('vip_memberships')
+        .select('user_id')
+        .eq('status', 'active')
+        .lte('starts_at', now)
+        .gt('expires_at', now),
+
+      supabase
         .from('bookings')
         .select('id, booking_reference, total_amount, status, created_at')
         .order('created_at', { ascending: false })
@@ -256,6 +301,8 @@ async function loadDashboard() {
       moviesResult,
       showtimesResult,
       refundsResult,
+      customersResult,
+      vipMembershipsResult,
       recentBookingsResult
     ]
 
@@ -270,6 +317,13 @@ async function loadDashboard() {
       0
     )
 
+    // Count unique customers, not membership records.
+    const uniqueVIPCustomers = new Set(
+      (vipMembershipsResult.data || []).map(
+        membership => membership.user_id
+      )
+    )
+
     stats.value = {
       totalBookings: bookingsResult.count || 0,
       confirmedBookings: confirmedResult.count || 0,
@@ -277,7 +331,9 @@ async function loadDashboard() {
       revenue: approvedRevenue,
       totalMovies: moviesResult.count || 0,
       upcomingShowtimes: showtimesResult.count || 0,
-      completedRefunds: refundsResult.count || 0
+      completedRefunds: refundsResult.count || 0,
+      totalCustomers: customersResult.count || 0,
+      vipCustomers: uniqueVIPCustomers.size
     }
 
     recentBookings.value = recentBookingsResult.data || []

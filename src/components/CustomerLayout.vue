@@ -10,7 +10,8 @@ const router = useRouter()
 const navigation = [
   { label: 'Home', icon: 'home', path: '/', exact: true },
   { label: 'Movies', icon: 'movie', path: '/movies' },
-  { label: 'My Bookings', icon: 'confirmation_number', path: '/my-bookings' }
+  { label: 'My Bookings', icon: 'confirmation_number', path: '/my-bookings' },
+  { label: 'CineMax VIP', icon: 'workspace_premium', path: '/vip' }
 ]
 
 const accountLinks = [
@@ -29,21 +30,6 @@ const initials = computed(() => {
 
 function isActive(item) {
   return item.exact ? route.path === item.path : route.path.startsWith(item.path)
-}
-
-/* ---------- Search (opens the Movies catalogue) ---------- */
-const searchText = ref(typeof route.query.q === 'string' ? route.query.q : '')
-
-watch(
-  () => route.query.q,
-  value => {
-    searchText.value = typeof value === 'string' ? value : ''
-  }
-)
-
-function submitSearch() {
-  const q = searchText.value.trim()
-  router.push({ path: '/movies', query: q ? { q } : {} })
 }
 
 /* ---------- Account dropdown ---------- */
@@ -136,16 +122,6 @@ async function handleSignOut() {
             {{ item.label }}
           </RouterLink>
         </nav>
-
-        <form class="search" role="search" @submit.prevent="submitSearch">
-          <span class="material-symbols-rounded">search</span>
-          <input
-            v-model="searchText"
-            type="search"
-            placeholder="Search movies"
-            aria-label="Search movies"
-          />
-        </form>
 
         <div ref="menuRoot" class="account">
           <button
@@ -308,26 +284,8 @@ async function handleSignOut() {
 .nav-link:active { transform: scale(0.97); }
 .nav-link.active { color: var(--azure); background: var(--violet); font-weight: 600; }
 
-.search {
-  position: relative;
-  display: flex;
-  align-items: center;
-  flex: 1;
-  max-width: 340px;
-  margin-left: auto;
-}
-.search .material-symbols-rounded { position: absolute; left: 14px; color: var(--text-3); pointer-events: none; }
-.search input {
-  min-height: 44px;
-  padding-left: 44px;
-  background: var(--surface-2);
-  border-color: transparent;
-  border-radius: var(--radius-pill);
-}
-.search input:focus { background: #fff; }
-
 /* ---------- Account dropdown ---------- */
-.account { position: relative; flex-shrink: 0; }
+.account { position: relative; flex-shrink: 0; margin-left: auto; }
 
 .account-btn {
   display: flex;
@@ -455,8 +413,6 @@ async function handleSignOut() {
   .menu-btn { display: grid; }
   .main-nav { display: none; }
   .header-inner { gap: 12px; }
-  .search { min-width: 0; }
-  .account { margin-left: auto; }
   .account-name, .chevron { display: none; }
   .account-btn { padding: 0 5px; }
 }
@@ -464,7 +420,5 @@ async function handleSignOut() {
 @media (max-width: 480px) {
   .header-inner { height: 64px; gap: 8px; }
   .brand-name { font-size: 1.05rem; }
-  .search input { min-height: 40px; padding-left: 36px; font-size: 0.8rem; }
-  .search .material-symbols-rounded { left: 10px; }
 }
 </style>

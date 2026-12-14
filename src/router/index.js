@@ -11,6 +11,7 @@ const BookingHistory = () => import('../pages/customer/BookingHistory.vue')
 const Movies = () => import('../pages/customer/Movies.vue')
 const Profile = () => import('../pages/customer/Profile.vue')
 const Settings = () => import('../pages/customer/Settings.vue')
+const CustomerVIP = () => import('../pages/customer/CustomerVIP.vue')
 const AdminDashboard = () => import('../pages/admin/AdminDashboard.vue')
 const AdminScanner = () => import('../pages/admin/AdminScanner.vue')
 const AdminPayments = () => import('../pages/admin/AdminPayments.vue')
@@ -42,7 +43,8 @@ const routes = [
       { path: 'settings', name: 'Settings', component: Settings },
       { path: 'my-bookings', name: 'BookingHistory', component: BookingHistory },
       { path: 'ticket', name: 'CustomerTicket', component: CustomerTicket },
-      { path: 'showtimes/:showtimeId/seats', name: 'SeatSelection', component: SeatSelection }
+      { path: 'showtimes/:showtimeId/seats', name: 'SeatSelection', component: SeatSelection },
+      { path: 'vip', name: 'CustomerVIP', component: CustomerVIP }
     ]
   },
   {
@@ -63,7 +65,12 @@ const routes = [
       { path: 'bookings', name: 'AdminBookings', component: AdminBookings },
       { path: 'payments', name: 'AdminPayments', component: AdminPayments },
       { path: 'refunds', name: 'AdminRefunds', component: AdminRefunds },
-      { path: 'scanner', name: 'AdminScanner', component: AdminScanner }
+      { path: 'scanner', name: 'AdminScanner', component: AdminScanner },
+      {
+        path: 'vip-customers',
+        name: 'AdminVIPCustomers',
+        component: () => import('../pages/admin/AdminVIPCustomers.vue')
+      }
     ]
   },
   {
@@ -137,6 +144,7 @@ router.beforeEach(async (to) => {
     }
 
     return { name: 'Login' }
+    
   }
 
   return true
